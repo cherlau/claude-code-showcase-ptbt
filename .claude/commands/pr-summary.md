@@ -1,34 +1,34 @@
 ---
-description: Generate a summary for the current branch changes
+description: Gerar um sumário para as mudanças da branch atual
 allowed-tools: Bash(git:*)
 ---
 
-# PR Summary
+# Sumário de PR
 
-Generate a pull request summary for the current branch.
+Gere um sumário de pull request para a branch atual.
 
-## Instructions
+## Instruções
 
-1. **Analyze changes**:
+1. **Analise as mudanças**:
    ```bash
    git log main..HEAD --oneline
    git diff main...HEAD --stat
    ```
 
-2. **Generate summary** with:
-   - Brief description of what changed
-   - List of files modified
-   - Breaking changes (if any)
-   - Testing notes
+2. **Gere o sumário** com:
+   - Breve descrição do que mudou
+   - Lista de arquivos modificados
+   - Breaking changes (se houver)
+   - Notas de teste
 
-3. **Format as PR body**:
+3. **Formate como corpo do PR**:
    ```markdown
-   ## Summary
-   [1-3 bullet points describing the changes]
+   ## Sumário
+   [1-3 bullets descrevendo as mudanças]
 
-   ## Changes
-   - [List of significant changes]
+   ## Mudanças
+   - [Lista de mudanças significativas]
 
-   ## Test Plan
-   - [ ] [Testing checklist items]
+   ## Plano de Teste
+   - [ ] [Itens do checklist de teste]
    ```

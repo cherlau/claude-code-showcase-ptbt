@@ -1,134 +1,134 @@
-# Claude Code Project Configuration Showcase
+# Vitrine de Configuração do Claude Code
 
-> Most software engineers are seriously sleeping on how good LLM agents are right now, especially something like Claude Code.
+> A maioria dos engenheiros de software está gravemente subestimando o quão bons os agentes LLM são agora, especialmente algo como o Claude Code.
 
-Once you've got Claude Code set up, you can point it at your codebase, have it learn your conventions, pull in best practices, and refine everything until it's basically operating like a super-powered teammate. **The real unlock is building a solid set of reusable "[skills](#skills---domain-knowledge)" plus a few "[agents](#agents---specialized-assistants)" for the stuff you do all the time.**
+Depois de configurar o Claude Code, você pode apontá-lo para o seu codebase, fazer com que ele aprenda suas convenções, absorva melhores práticas e refine tudo até que funcione basicamente como um colega de equipe turbinado. **O verdadeiro diferencial é construir um conjunto sólido de "[skills](#skills---conhecimento-de-domínio)" reutilizáveis mais alguns "[agents](#agents---assistentes-especializados)" para as coisas que você faz o tempo todo.**
 
-### What This Looks Like in Practice
+### Como Isso Funciona na Prática
 
-**Custom UI Library?** We have a [skill that explains exactly how to use it](.claude/skills/core-components/SKILL.md). Same for [how we write tests](.claude/skills/testing-patterns/SKILL.md), [how we structure GraphQL](.claude/skills/graphql-schema/SKILL.md), and basically how we want everything done in our repo. So when Claude generates code, it already matches our patterns and standards out of the box.
+**UI Library customizada?** Temos uma [skill que explica exatamente como usá-la](.claude/skills/core-components/SKILL.md). O mesmo vale para [como escrevemos testes](.claude/skills/testing-patterns/SKILL.md), [como estruturamos GraphQL](.claude/skills/graphql-schema/SKILL.md), e basicamente como queremos que tudo seja feito no nosso repositório. Então quando o Claude gera código, ele já segue nossos padrões e convenções nativamente.
 
-**Automated Quality Gates?** We use [hooks](.claude/settings.json) to auto-format code, run tests when test files change, type-check TypeScript, and even [block edits on the main branch](.claude/settings.md). Claude Code also created a bunch of ESLint automation, including custom rules and lint checks that catch issues before they hit review.
+**Gates de Qualidade Automatizados?** Usamos [hooks](.claude/settings.json) para formatar código automaticamente, executar testes quando arquivos de teste mudam, verificar tipos TypeScript e até mesmo [bloquear edições na branch main](.claude/settings.md). O Claude Code também criou várias automações de ESLint, incluindo regras customizadas e verificações de lint que detectam problemas antes de chegarem ao review.
 
-**Deep Code Review?** We have a [code review agent](.claude/agents/code-reviewer.md) that Claude runs after changes are made. It follows a detailed checklist covering TypeScript strict mode, error handling, loading states, mutation patterns, and more. When a PR goes up, we have a [GitHub Action](.github/workflows/pr-claude-code-review.yml) that does a full PR review automatically.
+**Code Review Aprofundado?** Temos um [agent de code review](.claude/agents/code-reviewer.md) que o Claude executa após alterações. Ele segue um checklist detalhado cobrindo TypeScript strict mode, tratamento de erros, estados de loading, padrões de mutação e muito mais. Quando um PR é aberto, temos uma [GitHub Action](.github/workflows/pr-claude-code-review.yml) que faz um review completo automaticamente.
 
-**Scheduled Maintenance?** We've got GitHub workflow agents that run on a schedule:
-- [Monthly docs sync](.github/workflows/scheduled-claude-code-docs-sync.yml) - Reads commits from the last month and makes sure docs are still aligned
-- [Weekly code quality](.github/workflows/scheduled-claude-code-quality.yml) - Reviews random directories and auto-fixes issues
-- [Biweekly dependency audit](.github/workflows/scheduled-claude-code-dependency-audit.yml) - Safe dependency updates with test verification
+**Manutenção Agendada?** Temos agents de workflow do GitHub que rodam em schedule:
+- [Sincronização mensal de docs](.github/workflows/scheduled-claude-code-docs-sync.yml) — lê os commits do último mês e garante que os docs ainda estão alinhados
+- [Qualidade de código semanal](.github/workflows/scheduled-claude-code-quality.yml) — revisa diretórios aleatórios e corrige problemas automaticamente
+- [Auditoria de dependências quinzenal](.github/workflows/scheduled-claude-code-dependency-audit.yml) — atualizações seguras de dependências com verificação de testes
 
-**Intelligent Skill Suggestions?** We built a [skill evaluation system](#skill-evaluation-hooks) that analyzes every prompt and automatically suggests which skills Claude should activate based on keywords, file paths, and intent patterns.
+**Sugestão Inteligente de Skills?** Construímos um [sistema de avaliação de skills](#hooks-de-avaliação-de-skills) que analisa cada prompt e sugere automaticamente quais skills o Claude deve ativar com base em palavras-chave, caminhos de arquivo e padrões de intenção.
 
-A ton of maintenance and quality work is just... automated. It runs ridiculously smoothly.
+Uma tonelada de trabalho de manutenção e qualidade está simplesmente... automatizada. Funciona de forma ridiculamente fluida.
 
-**JIRA/Linear Integration?** We connect Claude Code to our ticket system via [MCP servers](.mcp.json). Now Claude can read the ticket, understand the requirements, implement the feature, update the ticket status, and even create new tickets if it finds bugs along the way. The [`/ticket` command](.claude/commands/ticket.md) handles the entire workflow—from reading acceptance criteria to linking the PR back to the ticket.
+**Integração com JIRA/Linear?** Conectamos o Claude Code ao nosso sistema de tickets via [servidores MCP](.mcp.json). Agora o Claude pode ler o ticket, entender os requisitos, implementar a feature, atualizar o status do ticket e até criar novos tickets se encontrar bugs no caminho. O [comando `/ticket`](.claude/commands/ticket.md) cuida de todo o fluxo — desde a leitura dos critérios de aceite até a vinculação do PR ao ticket.
 
-We even use Claude Code for ticket triage. It reads the ticket, digs into the codebase, and leaves a comment with what it thinks should be done. So when an engineer picks it up, they're basically starting halfway through already.
+Usamos o Claude Code até para triagem de tickets. Ele lê o ticket, vasculha o codebase e deixa um comentário com o que acha que deve ser feito. Então quando um engenheiro pega o ticket, já está basicamente na metade do caminho.
 
-**There is so much low-hanging fruit here that it honestly blows my mind people aren't all over it.**
+**Há tanto espaço para ganhos aqui que honestamente fico impressionado que as pessoas não estejam por cima disso.**
 
 ---
 
-## Table of Contents
+## Sumário
 
-- [Directory Structure](#directory-structure)
-- [Quick Start](#quick-start)
-- [Configuration Reference](#configuration-reference)
-  - [CLAUDE.md - Project Memory](#claudemd---project-memory)
-  - [settings.json - Hooks & Environment](#settingsjson---hooks--environment)
-  - [MCP Servers - External Integrations](#mcp-servers---external-integrations)
-  - [LSP Servers - Real-Time Code Intelligence](#lsp-servers---real-time-code-intelligence)
-  - [Skill Evaluation Hooks](#skill-evaluation-hooks)
-  - [Skills - Domain Knowledge](#skills---domain-knowledge)
-  - [Agents - Specialized Assistants](#agents---specialized-assistants)
+- [Estrutura de Diretórios](#estrutura-de-diretórios)
+- [Início Rápido](#início-rápido)
+- [Referência de Configuração](#referência-de-configuração)
+  - [CLAUDE.md - Memória do Projeto](#claudemd---memória-do-projeto)
+  - [settings.json - Hooks e Ambiente](#settingsjson---hooks-e-ambiente)
+  - [Servidores MCP - Integrações Externas](#servidores-mcp---integrações-externas)
+  - [Servidores LSP - Inteligência de Código em Tempo Real](#servidores-lsp---inteligência-de-código-em-tempo-real)
+  - [Hooks de Avaliação de Skills](#hooks-de-avaliação-de-skills)
+  - [Skills - Conhecimento de Domínio](#skills---conhecimento-de-domínio)
+  - [Agents - Assistentes Especializados](#agents---assistentes-especializados)
   - [Commands - Slash Commands](#commands---slash-commands)
-- [GitHub Actions Workflows](#github-actions-workflows)
-- [Best Practices](#best-practices)
-- [Examples in This Repository](#examples-in-this-repository)
+- [Workflows do GitHub Actions](#workflows-do-github-actions)
+- [Melhores Práticas](#melhores-práticas)
+- [Exemplos Neste Repositório](#exemplos-neste-repositório)
 
 ---
 
-## Directory Structure
+## Estrutura de Diretórios
 
 ```
-your-project/
-├── CLAUDE.md                      # Project memory (alternative location)
-├── .mcp.json                      # MCP server configuration (JIRA, GitHub, etc.)
+seu-projeto/
+├── CLAUDE.md                      # Memória do projeto (localização alternativa)
+├── .mcp.json                      # Configuração de servidores MCP (JIRA, GitHub, etc.)
 ├── .claude/
-│   ├── settings.json              # Hooks, environment, permissions
-│   ├── settings.local.json        # Personal overrides (gitignored)
-│   ├── settings.md                # Human-readable hook documentation
-│   ├── .gitignore                 # Ignore local/personal files
+│   ├── settings.json              # Hooks, ambiente, permissões
+│   ├── settings.local.json        # Substituições pessoais (no .gitignore)
+│   ├── settings.md                # Documentação de hooks legível por humanos
+│   ├── .gitignore                 # Ignora arquivos locais/pessoais
 │   │
-│   ├── agents/                    # Custom AI agents
-│   │   └── code-reviewer.md       # Proactive code review agent
+│   ├── agents/                    # Agents de IA customizados
+│   │   └── code-reviewer.md       # Agent proativo de code review
 │   │
-│   ├── commands/                  # Slash commands (/command-name)
-│   │   ├── onboard.md             # Deep task exploration
-│   │   ├── pr-review.md           # PR review workflow
+│   ├── commands/                  # Slash commands (/nome-do-comando)
+│   │   ├── onboard.md             # Exploração profunda de tarefas
+│   │   ├── pr-review.md           # Fluxo de review de PR
 │   │   └── ...
 │   │
-│   ├── hooks/                     # Hook scripts
-│   │   ├── skill-eval.sh          # Skill matching on prompt submit
-│   │   ├── skill-eval.js          # Node.js skill matching engine
-│   │   └── skill-rules.json       # Pattern matching configuration
+│   ├── hooks/                     # Scripts de hook
+│   │   ├── skill-eval.sh          # Correspondência de skills no envio do prompt
+│   │   ├── skill-eval.js          # Motor de correspondência de skills em Node.js
+│   │   └── skill-rules.json       # Configuração de correspondência por padrões
 │   │
-│   ├── skills/                    # Domain knowledge documents
-│   │   ├── README.md              # Skills overview
+│   ├── skills/                    # Documentos de conhecimento de domínio
+│   │   ├── README.md              # Visão geral das skills
 │   │   ├── testing-patterns/
 │   │   │   └── SKILL.md
 │   │   ├── graphql-schema/
 │   │   │   └── SKILL.md
 │   │   └── ...
 │   │
-│   └── rules/                     # Modular instructions (optional)
+│   └── rules/                     # Instruções modulares (opcional)
 │       ├── code-style.md
 │       └── security.md
 │
 └── .github/
     └── workflows/
-        ├── pr-claude-code-review.yml           # Auto PR review
-        ├── scheduled-claude-code-docs-sync.yml # Monthly docs sync
-        ├── scheduled-claude-code-quality.yml   # Weekly quality review
+        ├── pr-claude-code-review.yml           # Review automático de PR
+        ├── scheduled-claude-code-docs-sync.yml # Sincronização mensal de docs
+        ├── scheduled-claude-code-quality.yml   # Review semanal de qualidade
         └── scheduled-claude-code-dependency-audit.yml
 ```
 
 ---
 
-## Quick Start
+## Início Rápido
 
-### 1. Create the `.claude` directory
+### 1. Crie o diretório `.claude`
 
 ```bash
 mkdir -p .claude/{agents,commands,hooks,skills}
 ```
 
-### 2. Add a CLAUDE.md file
+### 2. Adicione um arquivo CLAUDE.md
 
-Create `CLAUDE.md` in your project root with your project's key information. See [CLAUDE.md](CLAUDE.md) for a complete example.
+Crie `CLAUDE.md` na raiz do projeto com as informações principais. Veja [CLAUDE.md](CLAUDE.md) para um exemplo completo.
 
 ```markdown
-# Project Name
+# Nome do Projeto
 
-## Quick Facts
+## Informações Rápidas
 - **Stack**: React, TypeScript, Node.js
-- **Test Command**: `npm run test`
-- **Lint Command**: `npm run lint`
+- **Comando de Teste**: `npm run test`
+- **Comando de Lint**: `npm run lint`
 
-## Key Directories
-- `src/components/` - React components
-- `src/api/` - API layer
-- `tests/` - Test files
+## Diretórios Principais
+- `src/components/` - Componentes React
+- `src/api/` - Camada de API
+- `tests/` - Arquivos de teste
 
-## Code Style
+## Estilo de Código
 - TypeScript strict mode
-- Prefer interfaces over types
-- No `any` - use `unknown`
+- Prefira interfaces a types
+- Sem `any` - use `unknown`
 ```
 
-### 3. Add settings.json with hooks
+### 3. Adicione settings.json com hooks
 
-Create `.claude/settings.json`. See [settings.json](.claude/settings.json) for a full example with auto-formatting, testing, and more.
+Crie `.claude/settings.json`. Veja [settings.json](.claude/settings.json) para um exemplo completo com formatação automática, testes e mais.
 
 ```json
 {
@@ -149,115 +149,115 @@ Create `.claude/settings.json`. See [settings.json](.claude/settings.json) for a
 }
 ```
 
-### 4. Add your first skill
+### 4. Adicione sua primeira skill
 
-Create `.claude/skills/testing-patterns/SKILL.md`. See [testing-patterns/SKILL.md](.claude/skills/testing-patterns/SKILL.md) for a comprehensive example.
+Crie `.claude/skills/testing-patterns/SKILL.md`. Veja [testing-patterns/SKILL.md](.claude/skills/testing-patterns/SKILL.md) para um exemplo abrangente.
 
 ```markdown
 ---
 name: testing-patterns
-description: Jest testing patterns for this project. Use when writing tests, creating mocks, or following TDD workflow.
+description: Padrões de teste Jest para este projeto. Use ao escrever testes, criar mocks ou seguir o fluxo TDD.
 ---
 
-# Testing Patterns
+# Padrões de Teste
 
-## Test Structure
-- Use `describe` blocks for grouping
-- Use `it` for individual tests
-- Follow AAA pattern: Arrange, Act, Assert
+## Estrutura do Teste
+- Use blocos `describe` para agrupamento
+- Use `it` para testes individuais
+- Siga o padrão AAA: Arrange, Act, Assert
 
 ## Mocking
-- Use factory functions: `getMockUser(overrides)`
-- Mock external dependencies, not internal modules
+- Use funções factory: `getMockUser(overrides)`
+- Faça mock de dependências externas, não de módulos internos
 ```
 
-> **Tip:** The `description` field is critical—Claude uses it to decide when to apply the skill. Include keywords users would naturally mention.
+> **Dica:** O campo `description` é crítico — o Claude usa correspondência semântica na descrição para decidir quando aplicar a skill. Inclua palavras-chave que os usuários mencionariam naturalmente.
 
 ---
 
-## Configuration Reference
+## Referência de Configuração
 
-### CLAUDE.md - Project Memory
+### CLAUDE.md - Memória do Projeto
 
-CLAUDE.md is Claude's persistent memory that loads automatically at session start.
+O CLAUDE.md é a memória persistente do Claude, carregada automaticamente no início de cada sessão.
 
-**Locations (in order of precedence):**
-1. `.claude/CLAUDE.md` (project, in .claude folder)
-2. `./CLAUDE.md` (project root)
-3. `~/.claude/CLAUDE.md` (user-level, all projects)
+**Localizações (em ordem de precedência):**
+1. `.claude/CLAUDE.md` (projeto, dentro da pasta .claude)
+2. `./CLAUDE.md` (raiz do projeto)
+3. `~/.claude/CLAUDE.md` (nível do usuário, todos os projetos)
 
-**What to include:**
-- Project stack and architecture overview
-- Key commands (test, build, lint, deploy)
-- Code style guidelines
-- Important directories and their purposes
-- Critical rules and constraints
+**O que incluir:**
+- Stack e visão geral da arquitetura do projeto
+- Comandos principais (test, build, lint, deploy)
+- Diretrizes de estilo de código
+- Diretórios importantes e seus propósitos
+- Regras críticas e restrições
 
-**📄 Example:** [CLAUDE.md](CLAUDE.md)
+**📄 Exemplo:** [CLAUDE.md](CLAUDE.md)
 
 ---
 
-### settings.json - Hooks & Environment
+### settings.json - Hooks e Ambiente
 
-The main configuration file for hooks, environment variables, and permissions.
+O arquivo principal de configuração para hooks, variáveis de ambiente e permissões.
 
-**Location:** `.claude/settings.json`
+**Localização:** `.claude/settings.json`
 
-**📄 Example:** [settings.json](.claude/settings.json) | [Human-readable docs](.claude/settings.md)
+**📄 Exemplo:** [settings.json](.claude/settings.json) | [Documentação legível](.claude/settings.md)
 
-#### Hook Events
+#### Eventos de Hook
 
-| Event | When It Fires | Use Case |
-|-------|---------------|----------|
-| `PreToolUse` | Before tool execution | Block edits on main, validate commands |
-| `PostToolUse` | After tool completes | Auto-format, run tests, lint |
-| `UserPromptSubmit` | User submits prompt | Add context, suggest skills |
-| `Stop` | Agent finishes | Decide if Claude should continue |
+| Evento | Quando Dispara | Caso de Uso |
+|--------|----------------|-------------|
+| `PreToolUse` | Antes da execução da ferramenta | Bloquear edições na main, validar comandos |
+| `PostToolUse` | Após a ferramenta completar | Auto-formatar, executar testes, lint |
+| `UserPromptSubmit` | Usuário envia um prompt | Adicionar contexto, sugerir skills |
+| `Stop` | Agent termina | Decidir se o Claude deve continuar |
 
-#### Hook Response Format
+#### Formato de Resposta do Hook
 
 ```json
 {
-  "block": true,           // Block the action (PreToolUse only)
-  "message": "Reason",     // Message to show user
-  "feedback": "Info",      // Non-blocking feedback
-  "suppressOutput": true,  // Hide command output
-  "continue": false        // Whether to continue
+  "block": true,           // Bloqueia a ação (apenas PreToolUse)
+  "message": "Motivo",     // Mensagem para mostrar ao usuário
+  "feedback": "Info",      // Feedback não-bloqueante
+  "suppressOutput": true,  // Oculta a saída do comando
+  "continue": false        // Se deve continuar
 }
 ```
 
-#### Exit Codes
-- `0` - Success
-- `2` - Blocking error (PreToolUse only, blocks the tool)
-- Other - Non-blocking error
+#### Códigos de Saída
+- `0` — Sucesso
+- `2` — Erro bloqueante (apenas PreToolUse, bloqueia a ferramenta)
+- Outros — Erro não-bloqueante
 
 ---
 
-### MCP Servers - External Integrations
+### Servidores MCP - Integrações Externas
 
-MCP (Model Context Protocol) servers let Claude Code connect to external tools like JIRA, GitHub, Slack, databases, and more. This is how you enable workflows like "read a ticket, implement it, and update the ticket status."
+Servidores MCP (Model Context Protocol) permitem que o Claude Code se conecte a ferramentas externas como JIRA, GitHub, Slack, bancos de dados e muito mais. É assim que você habilita fluxos como "leia um ticket, implemente-o e atualize o status do ticket."
 
-**Location:** `.mcp.json` (project root, committed to git for team sharing)
+**Localização:** `.mcp.json` (raiz do projeto, commitado no git para compartilhamento com a equipe)
 
-**📄 Example:** [.mcp.json](.mcp.json)
+**📄 Exemplo:** [.mcp.json](.mcp.json)
 
-#### How MCP Works
+#### Como o MCP Funciona
 
 ```
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
-│   Claude Code   │────▶│   MCP Server    │────▶│  External API   │
-│                 │◀────│  (local bridge) │◀────│  (JIRA, GitHub) │
+│   Claude Code   │────▶│  Servidor MCP   │────▶│   API Externa   │
+│                 │◀────│  (bridge local) │◀────│  (JIRA, GitHub) │
 └─────────────────┘     └─────────────────┘     └─────────────────┘
 ```
 
-MCP servers run locally and provide Claude with tools to interact with external services. When you configure a JIRA MCP server, Claude gets tools like `jira_get_issue`, `jira_update_issue`, `jira_create_issue`, etc.
+Servidores MCP rodam localmente e fornecem ao Claude ferramentas para interagir com serviços externos. Quando você configura um servidor MCP para JIRA, o Claude ganha ferramentas como `jira_get_issue`, `jira_update_issue`, `jira_create_issue`, etc.
 
-#### .mcp.json Format
+#### Formato do .mcp.json
 
 ```json
 {
   "mcpServers": {
-    "server-name": {
+    "nome-do-servidor": {
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "@anthropic/mcp-server-name"],
@@ -269,18 +269,18 @@ MCP servers run locally and provide Claude with tools to interact with external 
 }
 ```
 
-**Fields:**
+**Campos:**
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| `type` | Yes | Server type: `stdio` (local process) or `http` (remote) |
-| `command` | For stdio | Executable to run (e.g., `npx`, `python`) |
-| `args` | No | Command-line arguments |
-| `env` | No | Environment variables (supports `${VAR}` expansion) |
-| `url` | For http | Remote server URL |
-| `headers` | For http | HTTP headers for authentication |
+| Campo | Obrigatório | Descrição |
+|-------|-------------|-----------|
+| `type` | Sim | Tipo do servidor: `stdio` (processo local) ou `http` (remoto) |
+| `command` | Para stdio | Executável a rodar (ex: `npx`, `python`) |
+| `args` | Não | Argumentos de linha de comando |
+| `env` | Não | Variáveis de ambiente (suporta expansão `${VAR}`) |
+| `url` | Para http | URL do servidor remoto |
+| `headers` | Para http | Headers HTTP para autenticação |
 
-#### Example: JIRA Integration
+#### Exemplo: Integração com JIRA
 
 ```json
 {
@@ -299,42 +299,42 @@ MCP servers run locally and provide Claude with tools to interact with external 
 }
 ```
 
-**What this enables:**
-- Read ticket details, acceptance criteria, and comments
-- Update ticket status (To Do → In Progress → In Review)
-- Add comments with progress updates
-- Create new tickets for bugs found during development
-- Link PRs to tickets
+**O que isso habilita:**
+- Ler detalhes do ticket, critérios de aceite e comentários
+- Atualizar status do ticket (A Fazer → Em Andamento → Em Review)
+- Adicionar comentários com atualizações de progresso
+- Criar novos tickets para bugs encontrados durante o desenvolvimento
+- Vincular PRs a tickets
 
-**Example workflow with [`/ticket` command](.claude/commands/ticket.md):**
+**Exemplo de fluxo com o [comando `/ticket`](.claude/commands/ticket.md):**
 ```
-You: /ticket PROJ-123
+Você: /ticket PROJ-123
 
 Claude:
-1. Fetching PROJ-123 from JIRA...
-   "Add user profile avatar upload"
+1. Buscando PROJ-123 no JIRA...
+   "Adicionar upload de avatar no perfil do usuário"
 
-2. Reading acceptance criteria...
-   - Upload button on profile page
-   - Support JPG/PNG up to 5MB
-   - Show loading state
+2. Lendo critérios de aceite...
+   - Botão de upload na página de perfil
+   - Suporte a JPG/PNG até 5MB
+   - Mostrar estado de loading
 
-3. Searching codebase for related files...
-   Found: src/screens/Profile/ProfileScreen.tsx
+3. Buscando arquivos relacionados no codebase...
+   Encontrado: src/screens/Profile/ProfileScreen.tsx
 
-4. Creating branch: cw/PROJ-123-avatar-upload
+4. Criando branch: cw/PROJ-123-avatar-upload
 
-5. [Implements feature...]
+5. [Implementa a feature...]
 
-6. Updating JIRA status to "In Review"
-   Adding comment: "PR #456 ready for review"
+6. Atualizando status do JIRA para "Em Review"
+   Adicionando comentário: "PR #456 pronto para review"
 
-7. Creating PR linked to PROJ-123...
+7. Criando PR vinculado ao PROJ-123...
 ```
 
-#### Common MCP Server Configurations
+#### Configurações Comuns de Servidores MCP
 
-**Issue Tracking:**
+**Rastreamento de Issues:**
 ```json
 {
   "jira": {
@@ -356,7 +356,7 @@ Claude:
 }
 ```
 
-**Code & DevOps:**
+**Código e DevOps:**
 ```json
 {
   "github": {
@@ -377,7 +377,7 @@ Claude:
 }
 ```
 
-**Communication:**
+**Comunicação:**
 ```json
 {
   "slack": {
@@ -392,7 +392,7 @@ Claude:
 }
 ```
 
-**Databases:**
+**Bancos de Dados:**
 ```json
 {
   "postgres": {
@@ -404,22 +404,22 @@ Claude:
 }
 ```
 
-#### Environment Variables
+#### Variáveis de Ambiente
 
-MCP configs support variable expansion:
-- `${VAR}` - Expands to environment variable (fails if not set)
-- `${VAR:-default}` - Uses default if VAR is not set
+Configurações MCP suportam expansão de variáveis:
+- `${VAR}` — Expande para a variável de ambiente (falha se não definida)
+- `${VAR:-padrão}` — Usa o valor padrão se VAR não estiver definida
 
-Set these in your shell profile or `.env` file (don't commit secrets!):
+Defina estas variáveis no seu perfil de shell ou arquivo `.env` (não faça commit de segredos!):
 ```bash
-export JIRA_HOST="https://yourcompany.atlassian.net"
-export JIRA_EMAIL="you@company.com"
-export JIRA_API_TOKEN="your-api-token"
+export JIRA_HOST="https://suaempresa.atlassian.net"
+export JIRA_EMAIL="voce@empresa.com"
+export JIRA_API_TOKEN="seu-api-token"
 ```
 
-#### Settings for MCP
+#### Configurações para MCP
 
-In `settings.json`, you can auto-approve MCP servers:
+Em `settings.json`, você pode aprovar automaticamente os servidores MCP:
 
 ```json
 {
@@ -427,7 +427,7 @@ In `settings.json`, you can auto-approve MCP servers:
 }
 ```
 
-Or approve specific servers:
+Ou aprovar servidores específicos:
 ```json
 {
   "enabledMcpjsonServers": ["jira", "github", "slack"]
@@ -436,15 +436,15 @@ Or approve specific servers:
 
 ---
 
-### LSP Servers - Real-Time Code Intelligence
+### Servidores LSP - Inteligência de Código em Tempo Real
 
-LSP (Language Server Protocol) gives Claude real-time understanding of your code—type information, errors, completions, and navigation. Instead of just reading text, Claude can "see" your code the way your IDE does.
+LSP (Language Server Protocol) dá ao Claude compreensão em tempo real do seu código — informações de tipos, erros, completions e navegação. Em vez de apenas ler texto, o Claude pode "enxergar" seu código da mesma forma que sua IDE enxerga.
 
-**Why this matters:** When you edit TypeScript, Claude immediately knows if you introduced a type error. When you reference a function, Claude can jump to its definition. This dramatically improves code generation quality.
+**Por que isso importa:** Quando você edita TypeScript, o Claude sabe imediatamente se você introduziu um erro de tipo. Quando você referencia uma função, o Claude pode ir direto para a definição. Isso melhora drasticamente a qualidade do código gerado.
 
-#### Enabling LSP
+#### Habilitando LSP
 
-LSP support is enabled through plugins in `settings.json`:
+O suporte a LSP é habilitado através de plugins em `settings.json`:
 
 ```json
 {
@@ -455,26 +455,26 @@ LSP support is enabled through plugins in `settings.json`:
 }
 ```
 
-#### What Claude Gets from LSP
+#### O que o Claude Ganha com LSP
 
-| Feature | Description |
-|---------|-------------|
-| **Diagnostics** | Real-time errors and warnings after every edit |
-| **Type Information** | Hover info, function signatures, type definitions |
-| **Code Navigation** | Go to definition, find references |
-| **Completions** | Context-aware symbol suggestions |
+| Recurso | Descrição |
+|---------|-----------|
+| **Diagnósticos** | Erros e avisos em tempo real após cada edição |
+| **Informações de Tipo** | Info de hover, assinaturas de funções, definições de tipo |
+| **Navegação de Código** | Ir para definição, encontrar referências |
+| **Completions** | Sugestões de símbolos baseadas em contexto |
 
-#### Available LSP Plugins
+#### Plugins LSP Disponíveis
 
-| Plugin | Language | Install Binary First |
-|--------|----------|---------------------|
+| Plugin | Linguagem | Instale o Binário Antes |
+|--------|-----------|------------------------|
 | `typescript-lsp` | TypeScript/JavaScript | `npm install -g typescript-language-server typescript` |
 | `pyright-lsp` | Python | `pip install pyright` |
 | `rust-lsp` | Rust | `rustup component add rust-analyzer` |
 
-#### Custom LSP Configuration
+#### Configuração Avançada de LSP
 
-For advanced setups, create `.lsp.json`:
+Para configurações avançadas, crie `.lsp.json`:
 
 ```json
 {
@@ -494,44 +494,44 @@ For advanced setups, create `.lsp.json`:
 }
 ```
 
-#### Troubleshooting
+#### Solução de Problemas
 
-If LSP isn't working:
+Se o LSP não estiver funcionando:
 
-1. **Check binary is installed:**
+1. **Verifique se o binário está instalado:**
    ```bash
-   which typescript-language-server  # Should return a path
+   which typescript-language-server  # Deve retornar um caminho
    ```
 
-2. **Enable debug logging:**
+2. **Habilite o log de depuração:**
    ```bash
    claude --enable-lsp-logging
    ```
 
-3. **Check plugin status:**
+3. **Verifique o status do plugin:**
    ```bash
-   claude /plugin  # View Errors tab
+   claude /plugin  # Veja a aba Errors
    ```
 
 ---
 
-### Skill Evaluation Hooks
+### Hooks de Avaliação de Skills
 
-One of our most powerful automations is the **skill evaluation system**. It runs on every prompt submission and intelligently suggests which skills Claude should activate.
+Uma das nossas automações mais poderosas é o **sistema de avaliação de skills**. Ele roda a cada envio de prompt e sugere inteligentemente quais skills o Claude deve ativar.
 
-**📄 Files:** [skill-eval.sh](.claude/hooks/skill-eval.sh) | [skill-eval.js](.claude/hooks/skill-eval.js) | [skill-rules.json](.claude/hooks/skill-rules.json)
+**📄 Arquivos:** [skill-eval.sh](.claude/hooks/skill-eval.sh) | [skill-eval.js](.claude/hooks/skill-eval.js) | [skill-rules.json](.claude/hooks/skill-rules.json)
 
-#### How It Works
+#### Como Funciona
 
-When you submit a prompt, the `UserPromptSubmit` hook triggers our skill evaluation engine:
+Quando você envia um prompt, o hook `UserPromptSubmit` aciona nosso motor de avaliação de skills:
 
-1. **Prompt Analysis** - The engine analyzes your prompt for:
-   - **Keywords**: Simple word matching (`test`, `form`, `graphql`, `bug`)
-   - **Patterns**: Regex matching (`\btest(?:s|ing)?\b`, `\.stories\.`)
-   - **File Paths**: Extracts mentioned files (`src/components/Button.tsx`)
-   - **Intent**: Detects what you're trying to do (`create.*test`, `fix.*bug`)
+1. **Análise do Prompt** — O motor analisa seu prompt em busca de:
+   - **Palavras-chave**: Correspondência simples de palavras (`test`, `form`, `graphql`, `bug`)
+   - **Padrões**: Correspondência com regex (`\btest(?:s|ing)?\b`, `\.stories\.`)
+   - **Caminhos de Arquivo**: Extrai arquivos mencionados (`src/components/Button.tsx`)
+   - **Intenção**: Detecta o que você está tentando fazer (`create.*test`, `fix.*bug`)
 
-2. **Directory Mapping** - File paths are mapped to relevant skills:
+2. **Mapeamento de Diretórios** — Caminhos de arquivo são mapeados para skills relevantes:
    ```json
    {
      "src/components/core": "core-components",
@@ -541,7 +541,7 @@ When you submit a prompt, the `UserPromptSubmit` hook triggers our skill evaluat
    }
    ```
 
-3. **Confidence Scoring** - Each trigger type has a point value:
+3. **Pontuação de Confiança** — Cada tipo de gatilho tem um valor em pontos:
    ```json
    {
      "keyword": 2,
@@ -552,27 +552,27 @@ When you submit a prompt, the `UserPromptSubmit` hook triggers our skill evaluat
    }
    ```
 
-4. **Skill Suggestion** - Skills exceeding the confidence threshold are suggested with reasons:
+4. **Sugestão de Skills** — Skills que superam o limiar de confiança são sugeridas com justificativa:
    ```
-   SKILL ACTIVATION REQUIRED
+   ATIVAÇÃO DE SKILL NECESSÁRIA
 
-   Detected file paths: src/components/UserForm.tsx
+   Caminhos de arquivo detectados: src/components/UserForm.tsx
 
-   Matched skills (ranked by relevance):
-   1. formik-patterns (HIGH confidence)
-      Matched: keyword "form", path "src/components/UserForm.tsx"
-   2. react-ui-patterns (MEDIUM confidence)
-      Matched: directory mapping, keyword "component"
+   Skills correspondentes (classificadas por relevância):
+   1. formik-patterns (confiança ALTA)
+      Correspondência: palavra-chave "form", caminho "src/components/UserForm.tsx"
+   2. react-ui-patterns (confiança MÉDIA)
+      Correspondência: mapeamento de diretório, palavra-chave "component"
    ```
 
-#### Configuration
+#### Configuração
 
-Skills are defined in [skill-rules.json](.claude/hooks/skill-rules.json):
+As skills são definidas em [skill-rules.json](.claude/hooks/skill-rules.json):
 
 ```json
 {
   "testing-patterns": {
-    "description": "Jest testing patterns and TDD workflow",
+    "description": "Padrões de teste Jest e fluxo TDD",
     "priority": 9,
     "triggers": {
       "keywords": ["test", "jest", "spec", "tdd", "mock"],
@@ -588,14 +588,14 @@ Skills are defined in [skill-rules.json](.claude/hooks/skill-rules.json):
 }
 ```
 
-#### Adding to Your Project
+#### Adicionando ao Seu Projeto
 
-1. Copy the hooks to your project:
+1. Copie os hooks para o seu projeto:
    ```bash
-   cp -r .claude/hooks/ your-project/.claude/hooks/
+   cp -r .claude/hooks/ seu-projeto/.claude/hooks/
    ```
 
-2. Add the hook to your `settings.json`:
+2. Adicione o hook ao seu `settings.json`:
    ```json
    {
      "hooks": {
@@ -614,179 +614,179 @@ Skills are defined in [skill-rules.json](.claude/hooks/skill-rules.json):
    }
    ```
 
-3. Customize [skill-rules.json](.claude/hooks/skill-rules.json) with your project's skills and triggers.
+3. Personalize [skill-rules.json](.claude/hooks/skill-rules.json) com as skills e gatilhos do seu projeto.
 
 ---
 
-### Skills - Domain Knowledge
+### Skills - Conhecimento de Domínio
 
-Skills are markdown documents that teach Claude project-specific patterns and conventions.
+Skills são documentos markdown que ensinam ao Claude padrões e convenções específicos do projeto.
 
-**Location:** `.claude/skills/{skill-name}/SKILL.md`
+**Localização:** `.claude/skills/{nome-da-skill}/SKILL.md`
 
-**📄 Examples:**
-- [testing-patterns](.claude/skills/testing-patterns/SKILL.md) - TDD, factory functions, mocking
-- [systematic-debugging](.claude/skills/systematic-debugging/SKILL.md) - Four-phase debugging methodology
-- [react-ui-patterns](.claude/skills/react-ui-patterns/SKILL.md) - Loading states, error handling
-- [graphql-schema](.claude/skills/graphql-schema/SKILL.md) - Queries, mutations, codegen
-- [core-components](.claude/skills/core-components/SKILL.md) - Design system, tokens
-- [formik-patterns](.claude/skills/formik-patterns/SKILL.md) - Form handling, validation
+**📄 Exemplos:**
+- [testing-patterns](.claude/skills/testing-patterns/SKILL.md) — TDD, funções factory, mocking
+- [systematic-debugging](.claude/skills/systematic-debugging/SKILL.md) — Metodologia de debugging em quatro fases
+- [react-ui-patterns](.claude/skills/react-ui-patterns/SKILL.md) — Estados de loading, erro e vazio
+- [graphql-schema](.claude/skills/graphql-schema/SKILL.md) — Queries, mutations, codegen
+- [core-components](.claude/skills/core-components/SKILL.md) — Design system, tokens
+- [formik-patterns](.claude/skills/formik-patterns/SKILL.md) — Manipulação de formulários, validação
 
-#### SKILL.md Frontmatter Fields
+#### Campos do Frontmatter do SKILL.md
 
-| Field | Required | Max Length | Description |
-|-------|----------|------------|-------------|
-| `name` | **Yes** | 64 chars | Lowercase letters, numbers, and hyphens only. Should match directory name. |
-| `description` | **Yes** | 1024 chars | What the skill does and when to use it. Claude uses this to decide when to apply the skill. |
-| `allowed-tools` | No | - | Comma-separated list of tools Claude can use (e.g., `Read, Grep, Bash(npm:*)`). |
-| `model` | No | - | Specific model to use (e.g., `claude-sonnet-4-20250514`). |
+| Campo | Obrigatório | Tamanho Máx. | Descrição |
+|-------|-------------|--------------|-----------|
+| `name` | **Sim** | 64 chars | Letras minúsculas, números e hífens apenas. Deve corresponder ao nome do diretório. |
+| `description` | **Sim** | 1024 chars | O que a skill faz e quando usá-la. O Claude usa isso para decidir quando aplicar a skill. |
+| `allowed-tools` | Não | — | Lista de ferramentas separadas por vírgula que o Claude pode usar (ex: `Read, Grep, Bash(npm:*)`). |
+| `model` | Não | — | Modelo específico a usar (ex: `claude-sonnet-4-20250514`). |
 
-#### SKILL.md Format
+#### Formato do SKILL.md
 
 ```markdown
 ---
-name: skill-name
-description: What this skill does and when to use it. Include keywords users would mention.
+name: nome-da-skill
+description: O que esta skill faz e quando usá-la. Inclua palavras-chave que os usuários mencionariam.
 allowed-tools: Read, Grep, Glob
 model: claude-sonnet-4-20250514
 ---
 
-# Skill Title
+# Título da Skill
 
-## When to Use
-- Trigger condition 1
-- Trigger condition 2
+## Quando Usar
+- Condição de gatilho 1
+- Condição de gatilho 2
 
-## Core Patterns
+## Padrões Principais
 
-### Pattern Name
+### Nome do Padrão
 ```typescript
-// Example code
+// Exemplo de código
 ```
 
-## Anti-Patterns
+## Anti-Padrões
 
-### What NOT to Do
+### O que NÃO Fazer
 ```typescript
-// Bad example
+// Exemplo ruim
 ```
 
-## Integration
-- Related skill: `other-skill`
+## Integração
+- Skill relacionada: `outra-skill`
 ```
 
-#### Best Practices for Skills
+#### Melhores Práticas para Skills
 
-1. **Keep SKILL.md focused** - Under 500 lines; put detailed docs in separate referenced files
-2. **Write trigger-rich descriptions** - Claude uses semantic matching on descriptions to decide when to apply skills
-3. **Include examples** - Show both good and bad patterns with code
-4. **Reference other skills** - Show how skills work together
-5. **Use exact filename** - Must be `SKILL.md` (case-sensitive)
+1. **Mantenha o SKILL.md focado** — Menos de 500 linhas; coloque docs detalhados em arquivos separados referenciados
+2. **Escreva descrições ricas em gatilhos** — O Claude usa correspondência semântica nas descrições para decidir quando aplicar skills
+3. **Inclua exemplos** — Mostre tanto padrões bons quanto ruins com código
+4. **Referencie outras skills** — Mostre como as skills trabalham juntas
+5. **Use o nome exato do arquivo** — Deve ser `SKILL.md` (case-sensitive)
 
 ---
 
-### Agents - Specialized Assistants
+### Agents - Assistentes Especializados
 
-Agents are AI assistants with focused purposes and their own prompts.
+Agents são assistentes de IA com propósitos focados e seus próprios prompts.
 
-**Location:** `.claude/agents/{agent-name}.md`
+**Localização:** `.claude/agents/{nome-do-agent}.md`
 
-**📄 Examples:**
-- [code-reviewer.md](.claude/agents/code-reviewer.md) - Comprehensive code review with checklist
-- [github-workflow.md](.claude/agents/github-workflow.md) - Git commits, branches, PRs
+**📄 Exemplos:**
+- [code-reviewer.md](.claude/agents/code-reviewer.md) — Code review abrangente com checklist
+- [github-workflow.md](.claude/agents/github-workflow.md) — Commits, branches, PRs
 
-#### Agent Format
+#### Formato do Agent
 
 ```markdown
 ---
 name: code-reviewer
-description: Reviews code for quality, security, and conventions. Use after writing or modifying code.
+description: Revisa código quanto a qualidade, segurança e convenções. Use após escrever ou modificar código.
 model: opus
 ---
 
-# Agent System Prompt
+# Prompt do Sistema do Agent
 
-You are a senior code reviewer...
+Você é um revisor de código sênior...
 
-## Your Process
-1. Run `git diff` to see changes
-2. Apply review checklist
-3. Provide feedback
+## Seu Processo
+1. Execute `git diff` para ver as mudanças
+2. Aplique o checklist de review
+3. Forneça feedback
 
 ## Checklist
-- [ ] No TypeScript `any`
-- [ ] Error handling present
-- [ ] Tests included
+- [ ] Sem TypeScript `any`
+- [ ] Tratamento de erros presente
+- [ ] Testes incluídos
 ```
 
-#### Agent Configuration Fields
+#### Campos de Configuração do Agent
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| `name` | Yes | Lowercase with hyphens |
-| `description` | Yes | When/why to use (max 1024 chars) |
-| `model` | No | `sonnet`, `opus`, or `haiku` |
-| `tools` | No | Comma-separated tool list |
+| Campo | Obrigatório | Descrição |
+|-------|-------------|-----------|
+| `name` | Sim | Minúsculas com hífens |
+| `description` | Sim | Quando/por que usar (máx. 1024 chars) |
+| `model` | Não | `sonnet`, `opus` ou `haiku` |
+| `tools` | Não | Lista de ferramentas separadas por vírgula |
 
 ---
 
 ### Commands - Slash Commands
 
-Custom commands invoked with `/command-name`.
+Comandos customizados invocados com `/nome-do-comando`.
 
-**Location:** `.claude/commands/{command-name}.md`
+**Localização:** `.claude/commands/{nome-do-comando}.md`
 
-**📄 Examples:**
-- [onboard.md](.claude/commands/onboard.md) - Deep task exploration
-- [pr-review.md](.claude/commands/pr-review.md) - PR review workflow
-- [pr-summary.md](.claude/commands/pr-summary.md) - Generate PR description
-- [code-quality.md](.claude/commands/code-quality.md) - Quality checks
-- [docs-sync.md](.claude/commands/docs-sync.md) - Documentation alignment
+**📄 Exemplos:**
+- [onboard.md](.claude/commands/onboard.md) — Exploração profunda de tarefa
+- [pr-review.md](.claude/commands/pr-review.md) — Fluxo de review de PR
+- [pr-summary.md](.claude/commands/pr-summary.md) — Gera descrição de PR
+- [code-quality.md](.claude/commands/code-quality.md) — Verificações de qualidade
+- [docs-sync.md](.claude/commands/docs-sync.md) — Alinhamento de documentação
 
-#### Command Format
+#### Formato do Command
 
 ```markdown
 ---
-description: Brief description shown in command list
+description: Breve descrição exibida na lista de comandos
 allowed-tools: Bash(git:*), Read, Grep
 ---
 
-# Command Instructions
+# Instruções do Comando
 
-Your task is to: $ARGUMENTS
+Sua tarefa é: $ARGUMENTS
 
-## Steps
-1. Do this first
-2. Then do this
+## Passos
+1. Faça isso primeiro
+2. Depois faça isso
 ```
 
-#### Variables
+#### Variáveis
 
-- `$ARGUMENTS` - All arguments as single string
-- `$1`, `$2`, `$3` - Individual positional arguments
+- `$ARGUMENTS` — Todos os argumentos como string única
+- `$1`, `$2`, `$3` — Argumentos posicionais individuais
 
-#### Inline Bash
+#### Bash Inline
 
 ```markdown
-Current branch: !`git branch --show-current`
-Recent commits: !`git log --oneline -5`
+Branch atual: !`git branch --show-current`
+Commits recentes: !`git log --oneline -5`
 ```
 
 ---
 
-## GitHub Actions Workflows
+## Workflows do GitHub Actions
 
-Automate code review, quality checks, and maintenance with Claude Code.
+Automatize code review, verificações de qualidade e manutenção com o Claude Code.
 
-**📄 Examples:**
-- [pr-claude-code-review.yml](.github/workflows/pr-claude-code-review.yml) - Auto PR review
-- [scheduled-claude-code-docs-sync.yml](.github/workflows/scheduled-claude-code-docs-sync.yml) - Monthly docs sync
-- [scheduled-claude-code-quality.yml](.github/workflows/scheduled-claude-code-quality.yml) - Weekly quality review
-- [scheduled-claude-code-dependency-audit.yml](.github/workflows/scheduled-claude-code-dependency-audit.yml) - Biweekly dependency updates
+**📄 Exemplos:**
+- [pr-claude-code-review.yml](.github/workflows/pr-claude-code-review.yml) — Review automático de PR
+- [scheduled-claude-code-docs-sync.yml](.github/workflows/scheduled-claude-code-docs-sync.yml) — Sincronização mensal de docs
+- [scheduled-claude-code-quality.yml](.github/workflows/scheduled-claude-code-quality.yml) — Review semanal de qualidade
+- [scheduled-claude-code-dependency-audit.yml](.github/workflows/scheduled-claude-code-dependency-audit.yml) — Atualizações quinzenais de dependências
 
-### PR Code Review
+### Review de PR com Code Review
 
-Automatically reviews PRs and responds to `@claude` mentions.
+Faz review automático de PRs e responde a menções `@claude`.
 
 ```yaml
 name: PR - Claude Code Review
@@ -814,131 +814,131 @@ jobs:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           model: claude-opus-4-5-20251101
           prompt: |
-            Review this PR using .claude/agents/code-reviewer.md standards.
-            Run `git diff origin/main...HEAD` to see changes.
+            Revise este PR usando os padrões de .claude/agents/code-reviewer.md.
+            Execute `git diff origin/main...HEAD` para ver as mudanças.
 ```
 
-### Scheduled Workflows
+### Workflows Agendados
 
-| Workflow | Schedule | Purpose |
-|----------|----------|---------|
-| [Code Quality](.github/workflows/scheduled-claude-code-quality.yml) | Weekly (Sunday) | Reviews random directories, auto-fixes issues |
-| [Docs Sync](.github/workflows/scheduled-claude-code-docs-sync.yml) | Monthly (1st) | Ensures docs align with code changes |
-| [Dependency Audit](.github/workflows/scheduled-claude-code-dependency-audit.yml) | Biweekly (1st & 15th) | Safe dependency updates with testing |
+| Workflow | Frequência | Propósito |
+|----------|------------|-----------|
+| [Qualidade de Código](.github/workflows/scheduled-claude-code-quality.yml) | Semanal (domingo) | Revisa diretórios aleatórios e corrige problemas automaticamente |
+| [Sync de Docs](.github/workflows/scheduled-claude-code-docs-sync.yml) | Mensal (dia 1) | Garante que os docs estão alinhados com as mudanças de código |
+| [Auditoria de Dependências](.github/workflows/scheduled-claude-code-dependency-audit.yml) | Quinzenal (dias 1 e 15) | Atualizações seguras de dependências com testes |
 
-### Setup Required
+### Configuração Necessária
 
-Add `ANTHROPIC_API_KEY` to your repository secrets:
+Adicione `ANTHROPIC_API_KEY` aos segredos do repositório:
 - Settings → Secrets and variables → Actions → New repository secret
 
-### Cost Estimate
+### Estimativa de Custos
 
-| Workflow | Frequency | Est. Cost |
-|----------|-----------|-----------|
-| PR Review | Per PR | ~$0.05 - $0.50 |
-| Docs Sync | Monthly | ~$0.50 - $2.00 |
-| Dependency Audit | Biweekly | ~$0.20 - $1.00 |
-| Code Quality | Weekly | ~$1.00 - $5.00 |
+| Workflow | Frequência | Custo Est. |
+|----------|------------|-----------|
+| Review de PR | Por PR | ~$0,05 - $0,50 |
+| Sync de Docs | Mensal | ~$0,50 - $2,00 |
+| Auditoria de Dependências | Quinzenal | ~$0,20 - $1,00 |
+| Qualidade de Código | Semanal | ~$1,00 - $5,00 |
 
-**Estimated monthly total:** ~$10 - $50 (depending on PR volume)
-
----
-
-## Best Practices
-
-### 1. Start with CLAUDE.md
-
-Your `CLAUDE.md` is the foundation. Include:
-- Stack overview
-- Key commands
-- Critical rules
-- Directory structure
-
-### 2. Build Skills Incrementally
-
-Don't try to document everything at once:
-1. Start with your most common patterns
-2. Add skills as pain points emerge
-3. Keep each skill focused on one domain
-
-### 3. Use Hooks for Automation
-
-Let hooks handle repetitive tasks:
-- Auto-format on save
-- Run tests when test files change
-- Regenerate types when schemas change
-- Block edits on protected branches
-
-### 4. Create Agents for Complex Workflows
-
-Agents are great for:
-- Code review (with your team's checklist)
-- PR creation and management
-- Debugging workflows
-- Onboarding to tasks
-
-### 5. Leverage GitHub Actions
-
-Automate maintenance:
-- PR reviews on every PR
-- Weekly quality sweeps
-- Monthly docs alignment
-- Dependency updates
-
-### 6. Version Control Your Config
-
-Commit everything except:
-- `settings.local.json` (personal preferences)
-- `CLAUDE.local.md` (personal notes)
-- User-specific credentials
+**Total mensal estimado:** ~$10 - $50 (dependendo do volume de PRs)
 
 ---
 
-## Examples in This Repository
+## Melhores Práticas
 
-| File | Description |
-|------|-------------|
-| [CLAUDE.md](CLAUDE.md) | Example project memory file |
-| [.claude/settings.json](.claude/settings.json) | Full hooks configuration |
-| [.claude/settings.md](.claude/settings.md) | Human-readable hooks documentation |
-| [.mcp.json](.mcp.json) | MCP server configuration (JIRA, GitHub, Slack, etc.) |
+### 1. Comece com o CLAUDE.md
+
+Seu `CLAUDE.md` é a base. Inclua:
+- Visão geral da stack
+- Comandos principais
+- Regras críticas
+- Estrutura de diretórios
+
+### 2. Construa Skills Incrementalmente
+
+Não tente documentar tudo de uma vez:
+1. Comece com seus padrões mais comuns
+2. Adicione skills conforme os problemas surgem
+3. Mantenha cada skill focada em um domínio
+
+### 3. Use Hooks para Automação
+
+Deixe os hooks cuidarem das tarefas repetitivas:
+- Auto-formatar ao salvar
+- Executar testes quando arquivos de teste mudam
+- Regenerar tipos quando schemas mudam
+- Bloquear edições em branches protegidas
+
+### 4. Crie Agents para Fluxos Complexos
+
+Agents são ótimos para:
+- Code review (com o checklist da sua equipe)
+- Criação e gerenciamento de PRs
+- Fluxos de debugging
+- Onboarding em tarefas
+
+### 5. Aproveite os GitHub Actions
+
+Automatize a manutenção:
+- Reviews de PR em cada PR
+- Varreduras semanais de qualidade
+- Alinhamento mensal de docs
+- Atualizações de dependências
+
+### 6. Versione Suas Configurações
+
+Faça commit de tudo, exceto:
+- `settings.local.json` (preferências pessoais)
+- `CLAUDE.local.md` (notas pessoais)
+- Credenciais específicas do usuário
+
+---
+
+## Exemplos Neste Repositório
+
+| Arquivo | Descrição |
+|---------|-----------|
+| [CLAUDE.md](CLAUDE.md) | Exemplo de arquivo de memória do projeto |
+| [.claude/settings.json](.claude/settings.json) | Configuração completa de hooks |
+| [.claude/settings.md](.claude/settings.md) | Documentação de hooks legível por humanos |
+| [.mcp.json](.mcp.json) | Configuração de servidores MCP (JIRA, GitHub, Slack, etc.) |
 | **Agents** | |
-| [.claude/agents/code-reviewer.md](.claude/agents/code-reviewer.md) | Comprehensive code review agent |
-| [.claude/agents/github-workflow.md](.claude/agents/github-workflow.md) | Git workflow agent |
+| [.claude/agents/code-reviewer.md](.claude/agents/code-reviewer.md) | Agent abrangente de code review |
+| [.claude/agents/github-workflow.md](.claude/agents/github-workflow.md) | Agent de fluxo Git |
 | **Commands** | |
-| [.claude/commands/onboard.md](.claude/commands/onboard.md) | Deep task exploration |
-| [.claude/commands/ticket.md](.claude/commands/ticket.md) | **JIRA/Linear ticket workflow (read → implement → update)** |
-| [.claude/commands/pr-review.md](.claude/commands/pr-review.md) | PR review workflow |
-| [.claude/commands/pr-summary.md](.claude/commands/pr-summary.md) | Generate PR summary |
-| [.claude/commands/code-quality.md](.claude/commands/code-quality.md) | Quality checks |
-| [.claude/commands/docs-sync.md](.claude/commands/docs-sync.md) | Documentation sync |
+| [.claude/commands/onboard.md](.claude/commands/onboard.md) | Exploração profunda de tarefa |
+| [.claude/commands/ticket.md](.claude/commands/ticket.md) | **Fluxo completo de ticket JIRA/Linear (ler → implementar → atualizar)** |
+| [.claude/commands/pr-review.md](.claude/commands/pr-review.md) | Fluxo de review de PR |
+| [.claude/commands/pr-summary.md](.claude/commands/pr-summary.md) | Geração de sumário de PR |
+| [.claude/commands/code-quality.md](.claude/commands/code-quality.md) | Verificações de qualidade |
+| [.claude/commands/docs-sync.md](.claude/commands/docs-sync.md) | Sync de documentação |
 | **Hooks** | |
-| [.claude/hooks/skill-eval.sh](.claude/hooks/skill-eval.sh) | Skill evaluation wrapper |
-| [.claude/hooks/skill-eval.js](.claude/hooks/skill-eval.js) | Node.js skill matching engine |
-| [.claude/hooks/skill-rules.json](.claude/hooks/skill-rules.json) | Pattern matching rules |
+| [.claude/hooks/skill-eval.sh](.claude/hooks/skill-eval.sh) | Wrapper de avaliação de skills |
+| [.claude/hooks/skill-eval.js](.claude/hooks/skill-eval.js) | Motor de correspondência de skills em Node.js |
+| [.claude/hooks/skill-rules.json](.claude/hooks/skill-rules.json) | Regras de correspondência por padrões |
 | **Skills** | |
-| [.claude/skills/testing-patterns/SKILL.md](.claude/skills/testing-patterns/SKILL.md) | TDD, factory functions, mocking |
-| [.claude/skills/systematic-debugging/SKILL.md](.claude/skills/systematic-debugging/SKILL.md) | Four-phase debugging |
-| [.claude/skills/react-ui-patterns/SKILL.md](.claude/skills/react-ui-patterns/SKILL.md) | Loading/error/empty states |
+| [.claude/skills/testing-patterns/SKILL.md](.claude/skills/testing-patterns/SKILL.md) | TDD, funções factory, mocking |
+| [.claude/skills/systematic-debugging/SKILL.md](.claude/skills/systematic-debugging/SKILL.md) | Debugging em quatro fases |
+| [.claude/skills/react-ui-patterns/SKILL.md](.claude/skills/react-ui-patterns/SKILL.md) | Estados de loading/erro/vazio |
 | [.claude/skills/graphql-schema/SKILL.md](.claude/skills/graphql-schema/SKILL.md) | Queries, mutations, codegen |
 | [.claude/skills/core-components/SKILL.md](.claude/skills/core-components/SKILL.md) | Design system, tokens |
-| [.claude/skills/formik-patterns/SKILL.md](.claude/skills/formik-patterns/SKILL.md) | Form handling, validation |
+| [.claude/skills/formik-patterns/SKILL.md](.claude/skills/formik-patterns/SKILL.md) | Manipulação de formulários, validação |
 | **GitHub Workflows** | |
-| [.github/workflows/pr-claude-code-review.yml](.github/workflows/pr-claude-code-review.yml) | Auto PR review |
-| [.github/workflows/scheduled-claude-code-docs-sync.yml](.github/workflows/scheduled-claude-code-docs-sync.yml) | Monthly docs sync |
-| [.github/workflows/scheduled-claude-code-quality.yml](.github/workflows/scheduled-claude-code-quality.yml) | Weekly quality review |
-| [.github/workflows/scheduled-claude-code-dependency-audit.yml](.github/workflows/scheduled-claude-code-dependency-audit.yml) | Biweekly dependency audit |
+| [.github/workflows/pr-claude-code-review.yml](.github/workflows/pr-claude-code-review.yml) | Review automático de PR |
+| [.github/workflows/scheduled-claude-code-docs-sync.yml](.github/workflows/scheduled-claude-code-docs-sync.yml) | Sync mensal de docs |
+| [.github/workflows/scheduled-claude-code-quality.yml](.github/workflows/scheduled-claude-code-quality.yml) | Review semanal de qualidade |
+| [.github/workflows/scheduled-claude-code-dependency-audit.yml](.github/workflows/scheduled-claude-code-dependency-audit.yml) | Auditoria quinzenal de dependências |
 
 ---
 
-## Learn More
+## Saiba Mais
 
-- [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code)
-- [Claude Code Action](https://github.com/anthropics/claude-code-action) - GitHub Action
+- [Documentação do Claude Code](https://docs.anthropic.com/en/docs/claude-code)
+- [Claude Code Action](https://github.com/anthropics/claude-code-action) — GitHub Action
 - [Anthropic API](https://docs.anthropic.com/en/api)
 
 ---
 
-## License
+## Licença
 
-MIT - Use this as a template for your own projects.
+MIT — Use isso como template para seus próprios projetos.

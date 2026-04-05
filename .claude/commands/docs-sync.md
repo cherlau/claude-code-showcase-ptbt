@@ -1,32 +1,32 @@
 ---
-description: Check if documentation is in sync with code
+description: Verificar se a documentação está sincronizada com o código
 allowed-tools: Read, Glob, Grep, Bash(git:*)
 ---
 
-# Documentation Sync
+# Sincronização de Documentação
 
-Check if documentation matches the current code state.
+Verifique se a documentação está de acordo com o estado atual do código.
 
-## Instructions
+## Instruções
 
-1. **Find recent code changes**:
+1. **Encontre mudanças recentes no código**:
    ```bash
    git log --since="30 days ago" --name-only --pretty=format: -- "*.ts" "*.tsx" | sort -u
    ```
 
-2. **Find related documentation**:
-   - Search `/docs/` for files mentioning changed code
-   - Check README files near changed code
-   - Look for TSDoc comments in changed files
+2. **Encontre a documentação relacionada**:
+   - Pesquise em `/docs/` por arquivos que mencionam o código alterado
+   - Verifique arquivos README próximos ao código alterado
+   - Procure comentários TSDoc nos arquivos alterados
 
-3. **Verify documentation accuracy**:
-   - Do code examples still work?
-   - Are API signatures correct?
-   - Are prop types up to date?
+3. **Verifique a precisão da documentação**:
+   - Os exemplos de código ainda funcionam?
+   - As assinaturas de API estão corretas?
+   - Os tipos de props estão atualizados?
 
-4. **Report only actual problems**:
-   - Documentation is a living document
-   - Only flag things that are WRONG, not missing
-   - Don't suggest documentation for documentation's sake
+4. **Reporte apenas problemas reais**:
+   - A documentação é um documento vivo
+   - Marque apenas o que está ERRADO, não o que está faltando
+   - Não sugira documentação por documentação
 
-5. **Output a checklist** of documentation that needs updating
+5. **Produza um checklist** da documentação que precisa ser atualizada

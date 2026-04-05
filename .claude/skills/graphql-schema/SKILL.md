@@ -1,34 +1,34 @@
 ---
 name: graphql-schema
-description: GraphQL queries, mutations, and code generation patterns. Use when creating GraphQL operations, working with Apollo Client, or generating types.
+description: Queries, mutations e padrões de geração de código GraphQL. Use ao criar operações GraphQL, trabalhar com Apollo Client ou gerar tipos.
 ---
 
-# GraphQL Schema Patterns
+# Padrões de Schema GraphQL
 
-## Core Rules
+## Regras Principais
 
-1. **NEVER inline `gql` literals** - Create `.gql` files
-2. **ALWAYS run codegen** after creating/modifying `.gql` files
-3. **ALWAYS add `onError` handler** to mutations
-4. **Use generated hooks** - Never write raw Apollo hooks
+1. **NUNCA use literais `gql` inline** — Crie arquivos `.gql`
+2. **SEMPRE execute codegen** após criar/modificar arquivos `.gql`
+3. **SEMPRE adicione handler `onError`** a mutações
+4. **Use hooks gerados** — Nunca escreva hooks Apollo brutos
 
-## File Structure
+## Estrutura de Arquivos
 
 ```
 src/
 ├── components/
 │   └── ItemList/
 │       ├── ItemList.tsx
-│       ├── GetItems.gql           # Query definition
-│       └── GetItems.generated.ts  # Auto-generated (don't edit)
+│       ├── GetItems.gql           # Definição da query
+│       └── GetItems.generated.ts  # Gerado automaticamente (não edite)
 └── graphql/
     └── mutations/
-        └── CreateItem.gql         # Shared mutations
+        └── CreateItem.gql         # Mutations compartilhadas
 ```
 
-## Creating a Query
+## Criando uma Query
 
-### Step 1: Create .gql file
+### Passo 1: Crie o arquivo .gql
 
 ```graphql
 # src/components/ItemList/GetItems.gql
@@ -42,13 +42,13 @@ query GetItems($limit: Int, $offset: Int) {
 }
 ```
 
-### Step 2: Run codegen
+### Passo 2: Execute o codegen
 
 ```bash
 npm run gql:typegen
 ```
 
-### Step 3: Import and use generated hook
+### Passo 3: Importe e use o hook gerado
 
 ```typescript
 import { useGetItemsQuery } from './GetItems.generated';
@@ -66,9 +66,9 @@ const ItemList = () => {
 };
 ```
 
-## Creating a Mutation
+## Criando uma Mutation
 
-### Step 1: Create .gql file
+### Passo 1: Crie o arquivo .gql
 
 ```graphql
 # src/graphql/mutations/CreateItem.gql
@@ -81,30 +81,30 @@ mutation CreateItem($input: CreateItemInput!) {
 }
 ```
 
-### Step 2: Run codegen
+### Passo 2: Execute o codegen
 
 ```bash
 npm run gql:typegen
 ```
 
-### Step 3: Use with REQUIRED error handling
+### Passo 3: Use com tratamento de erro OBRIGATÓRIO
 
 ```typescript
 import { useCreateItemMutation } from 'graphql/mutations/CreateItem.generated';
 
 const CreateItemForm = () => {
   const [createItem, { loading }] = useCreateItemMutation({
-    // Success handling
+    // Tratamento de sucesso
     onCompleted: (data) => {
-      toast.success({ title: 'Item created' });
+      toast.success({ title: 'Item criado' });
       navigation.goBack();
     },
-    // ERROR HANDLING IS REQUIRED
+    // TRATAMENTO DE ERRO É OBRIGATÓRIO
     onError: (error) => {
       console.error('createItem failed:', error);
-      toast.error({ title: 'Failed to create item' });
+      toast.error({ title: 'Falha ao criar item' });
     },
-    // Cache update
+    // Atualização do cache
     update: (cache, { data }) => {
       if (data?.createItem) {
         cache.modify({
@@ -122,30 +122,30 @@ const CreateItemForm = () => {
       isDisabled={!isValid || loading}
       isLoading={loading}
     >
-      Create
+      Criar
     </Button>
   );
 };
 ```
 
-## Mutation UI Requirements
+## Requisitos de UI para Mutações
 
-**CRITICAL: Every mutation trigger must:**
+**CRÍTICO: Todo gatilho de mutation deve:**
 
-1. **Be disabled during mutation** - Prevent double-clicks
-2. **Show loading state** - Visual feedback
-3. **Have onError handler** - User knows it failed
-4. **Show success feedback** - User knows it worked
+1. **Estar desabilitado durante a mutation** — Prevenir duplo clique
+2. **Mostrar estado de loading** — Feedback visual
+3. **Ter handler onError** — Usuário sabe que falhou
+4. **Mostrar feedback de sucesso** — Usuário sabe que funcionou
 
 ```typescript
-// CORRECT - Complete mutation pattern
+// CORRETO - Padrão completo de mutation
 const [submit, { loading }] = useSubmitMutation({
   onError: (error) => {
     console.error('submit failed:', error);
-    toast.error({ title: 'Save failed' });
+    toast.error({ title: 'Falha ao salvar' });
   },
   onCompleted: () => {
-    toast.success({ title: 'Saved' });
+    toast.success({ title: 'Salvo' });
   },
 });
 
@@ -154,44 +154,44 @@ const [submit, { loading }] = useSubmitMutation({
   isDisabled={!isValid || loading}
   isLoading={loading}
 >
-  Submit
+  Enviar
 </Button>
 ```
 
-## Query Options
+## Opções de Query
 
 ### Fetch Policies
 
-| Policy | Use When |
-|--------|----------|
-| `cache-first` | Data rarely changes |
-| `cache-and-network` | Want fast + fresh (default) |
-| `network-only` | Always need latest |
-| `no-cache` | Never cache (rare) |
+| Política | Usar Quando |
+|----------|-------------|
+| `cache-first` | Dados raramente mudam |
+| `cache-and-network` | Quer rapidez + atualização (padrão) |
+| `network-only` | Sempre precisa dos dados mais recentes |
+| `no-cache` | Nunca cachear (raro) |
 
-### Common Options
+### Opções Comuns
 
 ```typescript
 useGetItemsQuery({
   variables: { id: itemId },
 
-  // Fetch strategy
+  // Estratégia de fetch
   fetchPolicy: 'cache-and-network',
 
-  // Re-render on network status changes
+  // Re-renderiza em mudanças de status da rede
   notifyOnNetworkStatusChange: true,
 
-  // Skip if condition not met
+  // Pula se condição não for atendida
   skip: !itemId,
 
-  // Poll for updates
+  // Polling para atualizações
   pollInterval: 30000,
 });
 ```
 
-## Optimistic Updates
+## Atualizações Otimistas
 
-For instant UI feedback:
+Para feedback instantâneo na UI:
 
 ```typescript
 const [toggleFavorite] = useToggleFavoriteMutation({
@@ -203,23 +203,23 @@ const [toggleFavorite] = useToggleFavoriteMutation({
     },
   },
   onError: (error) => {
-    // Rollback happens automatically
+    // Rollback acontece automaticamente
     console.error('toggleFavorite failed:', error);
-    toast.error({ title: 'Failed to update' });
+    toast.error({ title: 'Falha ao atualizar' });
   },
 });
 ```
 
-### When NOT to Use Optimistic Updates
+### Quando NÃO Usar Atualizações Otimistas
 
-- Operations that can fail validation
-- Operations with server-generated values
-- Destructive operations (delete)
-- Operations affecting other users
+- Operações que podem falhar na validação
+- Operações com valores gerados pelo servidor
+- Operações destrutivas (delete)
+- Operações que afetam outros usuários
 
 ## Fragments
 
-For reusable field selections:
+Para seleções de campos reutilizáveis:
 
 ```graphql
 # src/graphql/fragments/ItemFields.gql
@@ -232,7 +232,7 @@ fragment ItemFields on Item {
 }
 ```
 
-Use in queries:
+Use em queries:
 
 ```graphql
 query GetItems {
@@ -242,51 +242,51 @@ query GetItems {
 }
 ```
 
-## Anti-Patterns
+## Anti-Padrões
 
 ```typescript
-// WRONG - Inline gql
+// ERRADO - gql inline
 const GET_ITEMS = gql`
   query GetItems { items { id } }
 `;
 
-// CORRECT - Use .gql file + generated hook
+// CORRETO - Use arquivo .gql + hook gerado
 import { useGetItemsQuery } from './GetItems.generated';
 
 
-// WRONG - No error handler
+// ERRADO - Sem handler de erro
 const [mutate] = useMutation(MUTATION);
 
-// CORRECT - Always handle errors
+// CORRETO - Sempre trate erros
 const [mutate] = useMutation(MUTATION, {
   onError: (error) => {
     console.error('mutation failed:', error);
-    toast.error({ title: 'Operation failed' });
+    toast.error({ title: 'Operação falhou' });
   },
 });
 
 
-// WRONG - Button not disabled during mutation
-<Button onPress={submit}>Submit</Button>
+// ERRADO - Botão não desabilitado durante mutation
+<Button onPress={submit}>Enviar</Button>
 
-// CORRECT - Disabled and loading
+// CORRETO - Desabilitado e com loading
 <Button onPress={submit} isDisabled={loading} isLoading={loading}>
-  Submit
+  Enviar
 </Button>
 ```
 
-## Codegen Commands
+## Comandos de Codegen
 
 ```bash
-# Generate types from .gql files
+# Gera tipos a partir dos arquivos .gql
 npm run gql:typegen
 
-# Download schema + generate types
+# Baixa schema + gera tipos
 npm run sync-types
 ```
 
-## Integration with Other Skills
+## Integração com Outras Skills
 
-- **react-ui-patterns**: Loading/error/empty states for queries
-- **testing-patterns**: Mock generated hooks in tests
-- **formik-patterns**: Mutation submission patterns
+- **react-ui-patterns**: Estados de loading/erro/vazio para queries
+- **testing-patterns**: Fazer mock de hooks gerados nos testes
+- **formik-patterns**: Padrões de submissão via mutation

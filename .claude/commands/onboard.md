@@ -1,22 +1,22 @@
 # Onboard
 
-You are given the following context:
+Você recebe o seguinte contexto:
 $ARGUMENTS
 
-## Instructions
+## Instruções
 
-> "AI models are geniuses who start from scratch on every task." – Noam Brown
+> "Modelos de IA são gênios que começam do zero em cada tarefa." – Noam Brown
 
-Your job is to **onboard** yourself to the current task.
+Seu trabalho é fazer o **onboard** de si mesmo para a tarefa atual.
 
-Do this by:
+Faça isso:
 
-- Using extended thinking
-- Exploring the codebase
-- Asking me questions if needed
+- Usando extended thinking
+- Explorando o codebase
+- Me fazendo perguntas se necessário
 
-The goal is to get you fully prepared to start working on the task.
+O objetivo é que você esteja totalmente preparado para começar a trabalhar na tarefa.
 
-Take as long as you need to get yourself ready. Overdoing it is better than underdoing it.
+Leve o tempo que precisar para se preparar. Exagerar é melhor do que fazer menos do que o necessário.
 
-Record everything in a `.claude/tasks/[TASK_ID]/onboarding.md` file. This file will be used to onboard you to the task in a new session if needed, so make sure it's comprehensive.
+Registre tudo em um arquivo `.claude/tasks/[TASK_ID]/onboarding.md`. Este arquivo será usado para fazer seu onboarding na tarefa em uma nova sessão se necessário, então garanta que seja abrangente.

@@ -1,33 +1,33 @@
 ---
-description: Run code quality checks on a directory
+description: Executar verificações de qualidade de código em um diretório
 allowed-tools: Read, Glob, Grep, Bash(npm:*), Bash(npx:*)
 ---
 
-# Code Quality Review
+# Review de Qualidade de Código
 
-Review code quality in: $ARGUMENTS
+Revise a qualidade do código em: $ARGUMENTS
 
-## Instructions
+## Instruções
 
-1. **Identify files to review**:
-   - Find all `.ts` and `.tsx` files in the directory
-   - Exclude test files and generated files
+1. **Identifique os arquivos para revisar**:
+   - Encontre todos os arquivos `.ts` e `.tsx` no diretório
+   - Exclua arquivos de teste e arquivos gerados
 
-2. **Run automated checks**:
+2. **Execute verificações automatizadas**:
    ```bash
    npm run lint -- $ARGUMENTS
    npm run typecheck
    ```
 
-3. **Manual review checklist**:
-   - [ ] No TypeScript `any` types
-   - [ ] Proper error handling
-   - [ ] Loading states handled correctly
-   - [ ] Empty states for lists
-   - [ ] Mutations have onError handlers
-   - [ ] Buttons disabled during async operations
+3. **Checklist de revisão manual**:
+   - [ ] Sem tipos `any` do TypeScript
+   - [ ] Tratamento de erros adequado
+   - [ ] Estados de loading tratados corretamente
+   - [ ] Estados vazios para listas
+   - [ ] Mutações têm handlers de onError
+   - [ ] Botões desabilitados durante operações assíncronas
 
-4. **Report findings** organized by severity:
-   - Critical (must fix)
-   - Warning (should fix)
-   - Suggestion (could improve)
+4. **Reporte os achados** organizados por severidade:
+   - Crítico (deve corrigir)
+   - Aviso (deveria corrigir)
+   - Sugestão (poderia melhorar)

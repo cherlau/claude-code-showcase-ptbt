@@ -1,29 +1,29 @@
 ---
 name: core-components
-description: Core component library and design system patterns. Use when building UI, using design tokens, or working with the component library.
+description: Biblioteca de componentes core e padrões do design system. Use ao construir UI, usar design tokens ou trabalhar com a biblioteca de componentes.
 ---
 
-# Core Components
+# Componentes Core
 
-## Design System Overview
+## Visão Geral do Design System
 
-Use components from your core library instead of raw platform components. This ensures consistent styling and behavior.
+Use componentes da sua biblioteca core em vez de componentes nativos da plataforma. Isso garante estilização e comportamento consistentes.
 
 ## Design Tokens
 
-**NEVER hard-code values. Always use design tokens.**
+**NUNCA use valores hard-coded. Sempre use design tokens.**
 
-### Spacing Tokens
+### Tokens de Espaçamento
 
 ```tsx
-// CORRECT - Use tokens
+// CORRETO - Use tokens
 <Box padding="$4" marginBottom="$2" />
 
-// WRONG - Hard-coded values
+// ERRADO - Valores hard-coded
 <Box padding={16} marginBottom={8} />
 ```
 
-| Token | Value |
+| Token | Valor |
 |-------|-------|
 | `$1` | 4px |
 | `$2` | 8px |
@@ -32,35 +32,35 @@ Use components from your core library instead of raw platform components. This e
 | `$6` | 24px |
 | `$8` | 32px |
 
-### Color Tokens
+### Tokens de Cor
 
 ```tsx
-// CORRECT - Semantic tokens
+// CORRETO - Tokens semânticos
 <Text color="$textPrimary" />
 <Box backgroundColor="$backgroundSecondary" />
 
-// WRONG - Hard-coded colors
+// ERRADO - Cores hard-coded
 <Text color="#333333" />
 <Box backgroundColor="rgb(245, 245, 245)" />
 ```
 
-| Semantic Token | Use For |
-|----------------|---------|
-| `$textPrimary` | Main text |
-| `$textSecondary` | Supporting text |
-| `$textTertiary` | Disabled/hint text |
-| `$primary500` | Brand/accent color |
-| `$statusError` | Error states |
-| `$statusSuccess` | Success states |
+| Token Semântico | Usar Para |
+|-----------------|-----------|
+| `$textPrimary` | Texto principal |
+| `$textSecondary` | Texto de suporte |
+| `$textTertiary` | Texto desabilitado/dica |
+| `$primary500` | Cor da marca/destaque |
+| `$statusError` | Estados de erro |
+| `$statusSuccess` | Estados de sucesso |
 
-### Typography Tokens
+### Tokens de Tipografia
 
 ```tsx
 <Text fontSize="$lg" fontWeight="$semibold" />
 ```
 
-| Token | Size |
-|-------|------|
+| Token | Tamanho |
+|-------|---------|
 | `$xs` | 12px |
 | `$sm` | 14px |
 | `$md` | 16px |
@@ -68,11 +68,11 @@ Use components from your core library instead of raw platform components. This e
 | `$xl` | 20px |
 | `$2xl` | 24px |
 
-## Core Components
+## Componentes Core
 
 ### Box
 
-Base layout component with token support:
+Componente base de layout com suporte a tokens:
 
 ```tsx
 <Box
@@ -86,23 +86,23 @@ Base layout component with token support:
 
 ### HStack / VStack
 
-Horizontal and vertical flex layouts:
+Layouts flex horizontal e vertical:
 
 ```tsx
 <HStack gap="$3" alignItems="center">
   <Icon name="user" />
-  <Text>Username</Text>
+  <Text>Nome de usuário</Text>
 </HStack>
 
 <VStack gap="$4" padding="$4">
-  <Heading>Title</Heading>
-  <Text>Content</Text>
+  <Heading>Título</Heading>
+  <Text>Conteúdo</Text>
 </VStack>
 ```
 
 ### Text
 
-Typography with token support:
+Tipografia com suporte a tokens:
 
 ```tsx
 <Text
@@ -110,13 +110,13 @@ Typography with token support:
   fontWeight="$semibold"
   color="$textPrimary"
 >
-  Hello World
+  Olá Mundo
 </Text>
 ```
 
 ### Button
 
-Interactive button with variants:
+Botão interativo com variantes:
 
 ```tsx
 <Button
@@ -126,72 +126,72 @@ Interactive button with variants:
   isLoading={loading}
   isDisabled={disabled}
 >
-  Click Me
+  Clique Aqui
 </Button>
 ```
 
-| Variant | Use For |
-|---------|---------|
-| `solid` | Primary actions |
-| `outline` | Secondary actions |
-| `ghost` | Tertiary/subtle actions |
-| `link` | Inline actions |
+| Variante | Usar Para |
+|----------|-----------|
+| `solid` | Ações primárias |
+| `outline` | Ações secundárias |
+| `ghost` | Ações terciárias/sutis |
+| `link` | Ações inline |
 
 ### Input
 
-Form input with validation:
+Input de formulário com validação:
 
 ```tsx
 <Input
   value={value}
   onChangeText={setValue}
-  placeholder="Enter text"
+  placeholder="Digite o texto"
   error={touched ? errors.field : undefined}
-  label="Field Name"
+  label="Nome do Campo"
 />
 ```
 
 ### Card
 
-Content container:
+Container de conteúdo:
 
 ```tsx
 <Card padding="$4" gap="$3">
   <CardHeader>
-    <Heading size="sm">Card Title</Heading>
+    <Heading size="sm">Título do Card</Heading>
   </CardHeader>
   <CardBody>
-    <Text>Card content</Text>
+    <Text>Conteúdo do card</Text>
   </CardBody>
 </Card>
 ```
 
-## Layout Patterns
+## Padrões de Layout
 
-### Screen Layout
+### Layout de Tela
 
 ```tsx
 const MyScreen = () => (
   <Screen>
-    <ScreenHeader title="Page Title" />
+    <ScreenHeader title="Título da Página" />
     <ScreenContent padding="$4">
-      {/* Content */}
+      {/* Conteúdo */}
     </ScreenContent>
   </Screen>
 );
 ```
 
-### Form Layout
+### Layout de Formulário
 
 ```tsx
 <VStack gap="$4" padding="$4">
-  <Input label="Name" {...nameProps} />
+  <Input label="Nome" {...nameProps} />
   <Input label="Email" {...emailProps} />
-  <Button isLoading={loading}>Submit</Button>
+  <Button isLoading={loading}>Enviar</Button>
 </VStack>
 ```
 
-### List Item Layout
+### Layout de Item de Lista
 
 ```tsx
 <HStack
@@ -210,33 +210,33 @@ const MyScreen = () => (
 </HStack>
 ```
 
-## Anti-Patterns
+## Anti-Padrões
 
 ```tsx
-// WRONG - Hard-coded values
+// ERRADO - Valores hard-coded
 <View style={{ padding: 16, backgroundColor: '#fff' }}>
 
-// CORRECT - Design tokens
+// CORRETO - Design tokens
 <Box padding="$4" backgroundColor="$backgroundPrimary">
 
 
-// WRONG - Raw platform components
+// ERRADO - Componentes nativos da plataforma
 import { View, Text } from 'react-native';
 
-// CORRECT - Core components
+// CORRETO - Componentes core
 import { Box, Text } from 'components/core';
 
 
-// WRONG - Inline styles
+// ERRADO - Estilos inline
 <Text style={{ fontSize: 18, fontWeight: '600' }}>
 
-// CORRECT - Token props
+// CORRETO - Props de token
 <Text fontSize="$lg" fontWeight="$semibold">
 ```
 
-## Component Props Pattern
+## Padrão de Props de Componente
 
-When creating components, use token-based props:
+Ao criar componentes, use props baseadas em tokens:
 
 ```tsx
 interface CardProps {
@@ -257,8 +257,8 @@ const Card = ({ padding = '$4', variant = 'elevated', children }: CardProps) => 
 );
 ```
 
-## Integration with Other Skills
+## Integração com Outras Skills
 
-- **react-ui-patterns**: Use core components for UI states
-- **testing-patterns**: Mock core components in tests
-- **storybook**: Document component variants
+- **react-ui-patterns**: Use componentes core para estados de UI
+- **testing-patterns**: Faça mock de componentes core nos testes
+- **storybook**: Documente variantes de componentes

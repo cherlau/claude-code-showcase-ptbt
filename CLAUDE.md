@@ -1,80 +1,80 @@
-# Project Name
+# Nome do Projeto
 
-> This is an example CLAUDE.md file showing how to configure Claude Code for your project.
+> Este é um exemplo de arquivo CLAUDE.md mostrando como configurar o Claude Code para o seu projeto.
 
-## Quick Facts
+## Informações Rápidas
 
 - **Stack**: React, TypeScript, Node.js
-- **Test Command**: `npm test`
-- **Lint Command**: `npm run lint`
-- **Build Command**: `npm run build`
+- **Comando de Teste**: `npm test`
+- **Comando de Lint**: `npm run lint`
+- **Comando de Build**: `npm run build`
 
-## Key Directories
+## Diretórios Principais
 
-- `src/components/` - React components
-- `src/hooks/` - Custom React hooks
-- `src/utils/` - Utility functions
-- `src/api/` - API client code
-- `tests/` - Test files
+- `src/components/` - Componentes React
+- `src/hooks/` - Hooks React customizados
+- `src/utils/` - Funções utilitárias
+- `src/api/` - Código do cliente de API
+- `tests/` - Arquivos de teste
 
-## Code Style
+## Estilo de Código
 
-- TypeScript strict mode enabled
-- Prefer `interface` over `type` (except unions/intersections)
-- No `any` - use `unknown` instead
-- Use early returns, avoid nested conditionals
-- Prefer composition over inheritance
+- TypeScript no modo strict habilitado
+- Prefira `interface` a `type` (exceto unions/intersections)
+- Sem `any` — use `unknown`
+- Use early returns, evite condicionais aninhados
+- Prefira composição a herança
 
-## Git Conventions
+## Convenções Git
 
-- **Branch naming**: `{initials}/{description}` (e.g., `jd/fix-login`)
-- **Commit format**: Conventional Commits (`feat:`, `fix:`, `docs:`, etc.)
-- **PR titles**: Same as commit format
+- **Nomeação de branch**: `{iniciais}/{descrição}` (ex: `jd/fix-login`)
+- **Formato de commit**: Conventional Commits (`feat:`, `fix:`, `docs:`, etc.)
+- **Títulos de PR**: Mesmo formato dos commits
 
-## Critical Rules
+## Regras Críticas
 
-### Error Handling
-- NEVER swallow errors silently
-- Always show user feedback for errors
-- Log errors for debugging
+### Tratamento de Erros
+- NUNCA engula erros silenciosamente
+- Sempre mostre feedback ao usuário em caso de erro
+- Registre erros para depuração
 
-### UI States
-- Always handle: loading, error, empty, success states
-- Show loading ONLY when no data exists
-- Every list needs an empty state
+### Estados de UI
+- Trate sempre: loading, erro, vazio, sucesso
+- Mostre loading APENAS quando não houver dados
+- Toda lista precisa de um estado vazio
 
-### Mutations
-- Disable buttons during async operations
-- Show loading indicator on buttons
-- Always have onError handler with user feedback
+### Mutações
+- Desabilite botões durante operações assíncronas
+- Mostre indicador de loading nos botões
+- Sempre tenha handler de onError com feedback ao usuário
 
-## Testing
+## Testes
 
-- Write failing test first (TDD)
-- Use factory pattern: `getMockX(overrides)`
-- Test behavior, not implementation
-- Run tests before committing
+- Escreva o teste com falha primeiro (TDD)
+- Use o padrão factory: `getMockX(overrides)`
+- Teste comportamento, não implementação
+- Execute os testes antes de fazer commit
 
-## Skill Activation
+## Ativação de Skills
 
-Before implementing ANY task, check if relevant skills apply:
+Antes de implementar QUALQUER tarefa, verifique se alguma skill se aplica:
 
-- Creating tests → `testing-patterns` skill
-- Building forms → `formik-patterns` skill
-- GraphQL operations → `graphql-schema` skill
-- Debugging issues → `systematic-debugging` skill
-- UI components → `react-ui-patterns` skill
+- Criando testes → skill `testing-patterns`
+- Construindo formulários → skill `formik-patterns`
+- Operações GraphQL → skill `graphql-schema`
+- Depurando problemas → skill `systematic-debugging`
+- Componentes de UI → skill `react-ui-patterns`
 
-## Common Commands
+## Comandos Comuns
 
 ```bash
-# Development
-npm run dev          # Start dev server
-npm test             # Run tests
-npm run lint         # Run linter
-npm run typecheck    # Check types
+# Desenvolvimento
+npm run dev          # Inicia servidor de desenvolvimento
+npm test             # Executa os testes
+npm run lint         # Executa o linter
+npm run typecheck    # Verifica os tipos
 
 # Git
-npm run commit       # Interactive commit
-gh pr create         # Create PR
+npm run commit       # Commit interativo
+gh pr create         # Cria PR
 ```

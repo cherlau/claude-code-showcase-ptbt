@@ -1,66 +1,66 @@
-# Claude Code Settings Documentation
+# Documentação de Configurações do Claude Code
 
-## Environment Variables
+## Variáveis de Ambiente
 
-- `INSIDE_CLAUDE_CODE`: "1" - Indicates code is running inside Claude Code
-- `BASH_DEFAULT_TIMEOUT_MS`: Default timeout for bash commands (7 minutes)
-- `BASH_MAX_TIMEOUT_MS`: Maximum timeout for bash commands
+- `INSIDE_CLAUDE_CODE`: "1" — Indica que o código está rodando dentro do Claude Code
+- `BASH_DEFAULT_TIMEOUT_MS`: Timeout padrão para comandos bash (7 minutos)
+- `BASH_MAX_TIMEOUT_MS`: Timeout máximo para comandos bash
 
 ## Hooks
 
 ### UserPromptSubmit
 
-- **Skill Evaluation**: Analyzes prompts and suggests relevant skills
+- **Avaliação de Skills**: Analisa prompts e sugere skills relevantes
   - **Script**: `.claude/hooks/skill-eval.sh`
-  - **Behavior**: Matches keywords, file paths, and patterns to suggest skills
+  - **Comportamento**: Faz correspondência de palavras-chave, caminhos de arquivo e padrões para sugerir skills
 
 ### PreToolUse
 
-- **Main Branch Protection**: Prevents edits on main branch (5s timeout)
-  - **Triggers**: Before editing files with Edit, MultiEdit, or Write tools
-  - **Behavior**: Blocks file edits when on main branch, suggests creating feature branch
+- **Proteção da Branch Main**: Previne edições na branch main (timeout de 5s)
+  - **Gatilhos**: Antes de editar arquivos com as ferramentas Edit, MultiEdit ou Write
+  - **Comportamento**: Bloqueia edições de arquivo quando na branch main, sugere criar uma branch de feature
 
 ### PostToolUse
 
-1. **Code Formatting**: Auto-format JS/TS files (30s timeout)
-   - **Triggers**: After editing `.js`, `.jsx`, `.ts`, `.tsx` files
-   - **Command**: `npx prettier --write` (or Biome)
-   - **Behavior**: Formats code, shows feedback if errors found
+1. **Formatação de Código**: Auto-formata arquivos JS/TS (timeout de 30s)
+   - **Gatilhos**: Após editar arquivos `.js`, `.jsx`, `.ts`, `.tsx`
+   - **Comando**: `npx prettier --write` (ou Biome)
+   - **Comportamento**: Formata o código, mostra feedback se houver erros
 
-2. **NPM Install**: Auto-install after package.json changes (60s timeout)
-   - **Triggers**: After editing `package.json` files
-   - **Command**: `npm install`
-   - **Behavior**: Installs dependencies, fails edit if installation fails
+2. **NPM Install**: Auto-instala dependências após mudanças no package.json (timeout de 60s)
+   - **Gatilhos**: Após editar arquivos `package.json`
+   - **Comando**: `npm install`
+   - **Comportamento**: Instala dependências, falha a edição se a instalação falhar
 
-3. **Test Runner**: Run tests after test file changes (90s timeout)
-   - **Triggers**: After editing `.test.js`, `.test.jsx`, `.test.ts`, `.test.tsx` files
-   - **Command**: `npm test -- --findRelatedTests <file> --passWithNoTests`
-   - **Behavior**: Runs related tests, shows results, non-blocking
+3. **Executor de Testes**: Roda testes após mudanças em arquivos de teste (timeout de 90s)
+   - **Gatilhos**: Após editar arquivos `.test.js`, `.test.jsx`, `.test.ts`, `.test.tsx`
+   - **Comando**: `npm test -- --findRelatedTests <file> --passWithNoTests`
+   - **Comportamento**: Executa testes relacionados, mostra resultados, não-bloqueante
 
-4. **TypeScript Check**: Type-check TS/TSX files (30s timeout)
-   - **Triggers**: After editing `.ts`, `.tsx` files
-   - **Command**: `npx tsc --noEmit`
-   - **Behavior**: Shows first errors only, non-blocking
+4. **Verificação TypeScript**: Verifica tipos em arquivos TS/TSX (timeout de 30s)
+   - **Gatilhos**: Após editar arquivos `.ts`, `.tsx`
+   - **Comando**: `npx tsc --noEmit`
+   - **Comportamento**: Mostra apenas os primeiros erros, não-bloqueante
 
-## Hook Response Format
+## Formato de Resposta do Hook
 
 ```json
 {
-  "feedback": "Message to show",
+  "feedback": "Mensagem a mostrar",
   "suppressOutput": true,
   "block": true,
   "continue": false
 }
 ```
 
-## Environment Variables in Hooks
+## Variáveis de Ambiente nos Hooks
 
-- `$CLAUDE_TOOL_INPUT_FILE_PATH`: File being edited
-- `$CLAUDE_TOOL_NAME`: Tool being used
-- `$CLAUDE_PROJECT_DIR`: Project root directory
+- `$CLAUDE_TOOL_INPUT_FILE_PATH`: Arquivo sendo editado
+- `$CLAUDE_TOOL_NAME`: Ferramenta sendo usada
+- `$CLAUDE_PROJECT_DIR`: Diretório raiz do projeto
 
-## Exit Codes
+## Códigos de Saída
 
-- `0`: Success
-- `1`: Non-blocking error (shows feedback)
-- `2`: Blocking error (PreToolUse only - blocks the action)
+- `0`: Sucesso
+- `1`: Erro não-bloqueante (mostra feedback)
+- `2`: Erro bloqueante (apenas PreToolUse — bloqueia a ação)

@@ -1,150 +1,150 @@
 ---
 name: systematic-debugging
-description: Four-phase debugging methodology with root cause analysis. Use when investigating bugs, fixing test failures, or troubleshooting unexpected behavior. Emphasizes NO FIXES WITHOUT ROOT CAUSE FIRST.
+description: Metodologia de debugging em quatro fases com análise de causa raiz. Use ao investigar bugs, corrigir falhas em testes ou depurar comportamentos inesperados. Enfatiza: NENHUMA CORREÇÃO SEM CAUSA RAIZ PRIMEIRO.
 ---
 
-# Systematic Debugging
+# Debugging Sistemático
 
-## Core Principle
+## Princípio Fundamental
 
-**NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST.**
+**NENHUMA CORREÇÃO SEM INVESTIGAÇÃO DA CAUSA RAIZ PRIMEIRO.**
 
-Never apply symptom-focused patches that mask underlying problems. Understand WHY something fails before attempting to fix it.
+Nunca aplique correções focadas em sintomas que mascaram problemas subjacentes. Entenda POR QUE algo falha antes de tentar corrigi-lo.
 
-## The Four-Phase Framework
+## O Framework de Quatro Fases
 
-### Phase 1: Root Cause Investigation
+### Fase 1: Investigação da Causa Raiz
 
-Before touching any code:
+Antes de tocar qualquer código:
 
-1. **Read error messages thoroughly** - Every word matters
-2. **Reproduce the issue consistently** - If you can't reproduce it, you can't verify a fix
-3. **Examine recent changes** - What changed before this started failing?
-4. **Gather diagnostic evidence** - Logs, stack traces, state dumps
-5. **Trace data flow** - Follow the call chain to find where bad values originate
+1. **Leia as mensagens de erro completamente** — Cada palavra importa
+2. **Reproduza o problema de forma consistente** — Se não conseguir reproduzir, não conseguirá verificar a correção
+3. **Examine mudanças recentes** — O que mudou antes de começar a falhar?
+4. **Colete evidências de diagnóstico** — Logs, stack traces, dumps de estado
+5. **Trace o fluxo de dados** — Siga a cadeia de chamadas para encontrar onde os valores ruins se originam
 
-**Root Cause Tracing Technique:**
+**Técnica de Rastreamento da Causa Raiz:**
 ```
-1. Observe the symptom - Where does the error manifest?
-2. Find immediate cause - Which code directly produces the error?
-3. Ask "What called this?" - Map the call chain upward
-4. Keep tracing up - Follow invalid data backward through the stack
-5. Find original trigger - Where did the problem actually start?
-```
-
-**Key principle:** Never fix problems solely where errors appear—always trace to the original trigger.
-
-### Phase 2: Pattern Analysis
-
-1. **Locate working examples** - Find similar code that works correctly
-2. **Compare implementations completely** - Don't just skim
-3. **Identify differences** - What's different between working and broken?
-4. **Understand dependencies** - What does this code depend on?
-
-### Phase 3: Hypothesis and Testing
-
-Apply the scientific method:
-
-1. **Formulate ONE clear hypothesis** - "The error occurs because X"
-2. **Design minimal test** - Change ONE variable at a time
-3. **Predict the outcome** - What should happen if hypothesis is correct?
-4. **Run the test** - Execute and observe
-5. **Verify results** - Did it behave as predicted?
-6. **Iterate or proceed** - Refine hypothesis if wrong, implement if right
-
-### Phase 4: Implementation
-
-1. **Create failing test case** - Captures the bug behavior
-2. **Implement single fix** - Address root cause, not symptoms
-3. **Verify test passes** - Confirms fix works
-4. **Run full test suite** - Ensure no regressions
-5. **If fix fails, STOP** - Re-evaluate hypothesis
-
-**Critical rule:** If THREE or more fixes fail consecutively, STOP. This signals architectural problems requiring discussion, not more patches.
-
-## Red Flags - Process Violations
-
-Stop immediately if you catch yourself thinking:
-
-- "Quick fix for now, investigate later"
-- "One more fix attempt" (after multiple failures)
-- "This should work" (without understanding why)
-- "Let me just try..." (without hypothesis)
-- "It works on my machine" (without investigating difference)
-
-## Warning Signs of Deeper Problems
-
-**Consecutive fixes revealing new problems in different areas** indicates architectural issues:
-
-- Stop patching
-- Document what you've found
-- Discuss with team before proceeding
-- Consider if the design needs rethinking
-
-## Common Debugging Scenarios
-
-### Test Failures
-
-```
-1. Read the FULL error message and stack trace
-2. Identify which assertion failed and why
-3. Check test setup - is the test environment correct?
-4. Check test data - are mocks/fixtures correct?
-5. Trace to the source of unexpected value
+1. Observe o sintoma - Onde o erro se manifesta?
+2. Encontre a causa imediata - Qual código produz diretamente o erro?
+3. Pergunte "O que chamou isso?" - Mapeie a cadeia de chamadas para cima
+4. Continue rastreando - Siga os dados inválidos de volta pelo stack
+5. Encontre o gatilho original - Onde o problema realmente começou?
 ```
 
-### Runtime Errors
+**Princípio-chave:** Nunca corrija problemas apenas onde os erros aparecem — sempre rastreie até o gatilho original.
+
+### Fase 2: Análise de Padrões
+
+1. **Localize exemplos funcionando** — Encontre código similar que funciona corretamente
+2. **Compare as implementações completamente** — Não apenas dê uma olhada rápida
+3. **Identifique as diferenças** — O que é diferente entre o funcionando e o quebrado?
+4. **Entenda as dependências** — Do que esse código depende?
+
+### Fase 3: Hipótese e Teste
+
+Aplique o método científico:
+
+1. **Formule UMA hipótese clara** — "O erro ocorre porque X"
+2. **Projete um teste mínimo** — Mude UMA variável de cada vez
+3. **Preveja o resultado** — O que deveria acontecer se a hipótese estiver correta?
+4. **Execute o teste** — Rode e observe
+5. **Verifique os resultados** — Comportou-se como previsto?
+6. **Itere ou prossiga** — Refine a hipótese se errada, implemente se correta
+
+### Fase 4: Implementação
+
+1. **Crie um caso de teste com falha** — Captura o comportamento do bug
+2. **Implemente uma única correção** — Trate a causa raiz, não os sintomas
+3. **Verifique se o teste passa** — Confirma que a correção funciona
+4. **Execute o suite completo de testes** — Garanta que não há regressões
+5. **Se a correção falhar, PARE** — Reavalie a hipótese
+
+**Regra crítica:** Se TRÊS ou mais correções consecutivas falharem, PARE. Isso sinaliza problemas arquiteturais que requerem discussão, não mais patches.
+
+## Sinais de Alerta — Violações de Processo
+
+Pare imediatamente se se pegar pensando:
+
+- "Correção rápida por enquanto, investigo depois"
+- "Mais uma tentativa de correção" (após múltiplas falhas)
+- "Isso deveria funcionar" (sem entender por quê)
+- "Deixa eu tentar..." (sem hipótese)
+- "Funciona na minha máquina" (sem investigar a diferença)
+
+## Sinais de Problemas Mais Profundos
+
+**Correções consecutivas revelando novos problemas em áreas diferentes** indica problemas arquiteturais:
+
+- Pare de aplicar patches
+- Documente o que encontrou
+- Discuta com a equipe antes de prosseguir
+- Considere se o design precisa ser repensado
+
+## Cenários Comuns de Debugging
+
+### Falhas em Testes
 
 ```
-1. Capture the full stack trace
-2. Identify the line that throws
-3. Check what values are undefined/null
-4. Trace backward to find where bad value originated
-5. Add validation at the source
+1. Leia a mensagem de erro COMPLETA e o stack trace
+2. Identifique qual assertion falhou e por quê
+3. Verifique o setup do teste — o ambiente está correto?
+4. Verifique os dados do teste — mocks/fixtures estão corretos?
+5. Rastreie até a fonte do valor inesperado
 ```
 
-### "It worked before"
+### Erros em Runtime
 
 ```
-1. Use git bisect to find the breaking commit
-2. Compare the change with previous working version
-3. Identify what assumption changed
-4. Fix at the source of the assumption violation
+1. Capture o stack trace completo
+2. Identifique a linha que lança a exceção
+3. Verifique quais valores estão undefined/null
+4. Rastreie de volta para encontrar onde o valor ruim se originou
+5. Adicione validação na fonte
 ```
 
-### Intermittent Failures
+### "Funcionava antes"
 
 ```
-1. Look for race conditions
-2. Check for shared mutable state
-3. Examine async operation ordering
-4. Look for timing dependencies
-5. Add deterministic waits or proper synchronization
+1. Use git bisect para encontrar o commit que quebrou
+2. Compare a mudança com a versão anterior funcionando
+3. Identifique qual premissa mudou
+4. Corrija na fonte da violação da premissa
 ```
 
-## Debugging Checklist
+### Falhas Intermitentes
 
-Before claiming a bug is fixed:
+```
+1. Procure por condições de corrida
+2. Verifique estado mutável compartilhado
+3. Examine a ordenação de operações assíncronas
+4. Procure por dependências de timing
+5. Adicione waits determinísticos ou sincronização adequada
+```
 
-- [ ] Root cause identified and documented
-- [ ] Hypothesis formed and tested
-- [ ] Fix addresses root cause, not symptoms
-- [ ] Failing test created that reproduces bug
-- [ ] Test now passes with fix
-- [ ] Full test suite passes
-- [ ] No "quick fix" rationalization used
-- [ ] Fix is minimal and focused
+## Checklist de Debugging
 
-## Success Metrics
+Antes de declarar que um bug foi corrigido:
 
-Systematic debugging achieves ~95% first-time fix rate vs ~40% with ad-hoc approaches.
+- [ ] Causa raiz identificada e documentada
+- [ ] Hipótese formada e testada
+- [ ] Correção trata a causa raiz, não os sintomas
+- [ ] Caso de teste com falha criado que reproduz o bug
+- [ ] Teste agora passa com a correção
+- [ ] Suite completo de testes passa
+- [ ] Nenhuma racionalização de "correção rápida" usada
+- [ ] Correção é mínima e focada
 
-Signs you're doing it right:
-- Fixes don't create new bugs
-- You can explain WHY the bug occurred
-- Similar bugs don't recur
-- Code is better after the fix, not just "working"
+## Métricas de Sucesso
 
-## Integration with Other Skills
+O debugging sistemático alcança ~95% de taxa de correção na primeira tentativa vs ~40% com abordagens ad-hoc.
 
-- **testing-patterns**: Create test that reproduces the bug before fixing
+Sinais de que você está fazendo certo:
+- Correções não criam novos bugs
+- Você consegue explicar POR QUE o bug ocorreu
+- Bugs similares não recorrem
+- O código está melhor após a correção, não apenas "funcionando"
+
+## Integração com Outras Skills
+
+- **testing-patterns**: Crie um teste que reproduza o bug antes de corrigir

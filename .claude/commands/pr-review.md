@@ -1,31 +1,31 @@
 ---
-description: Review a pull request using project standards
+description: Revisar um pull request usando os padrões do projeto
 allowed-tools: Read, Glob, Grep, Bash(git:*), Bash(gh:*)
 ---
 
-# PR Review
+# Review de PR
 
-Review the pull request: $ARGUMENTS
+Revise o pull request: $ARGUMENTS
 
-## Instructions
+## Instruções
 
-1. **Get PR information**:
-   - Run `gh pr view $ARGUMENTS` to get PR details
-   - Run `gh pr diff $ARGUMENTS` to see changes
+1. **Obtenha informações do PR**:
+   - Execute `gh pr view $ARGUMENTS` para obter os detalhes do PR
+   - Execute `gh pr diff $ARGUMENTS` para ver as mudanças
 
-2. **Read review standards**:
-   - Read `.claude/agents/code-reviewer.md` for the review checklist
+2. **Leia os padrões de review**:
+   - Leia `.claude/agents/code-reviewer.md` para o checklist de review
 
-3. **Apply the checklist** to all changed files:
-   - TypeScript strict mode compliance
-   - Error handling patterns
-   - Loading/error/empty states
-   - Test coverage
-   - Documentation updates
+3. **Aplique o checklist** a todos os arquivos alterados:
+   - Conformidade com TypeScript strict mode
+   - Padrões de tratamento de erros
+   - Estados de loading/erro/vazio
+   - Cobertura de testes
+   - Atualizações de documentação
 
-4. **Provide structured feedback**:
-   - **Critical**: Must fix before merge
-   - **Warning**: Should fix
-   - **Suggestion**: Nice to have
+4. **Forneça feedback estruturado**:
+   - **Crítico**: Deve corrigir antes do merge
+   - **Aviso**: Deveria corrigir
+   - **Sugestão**: Seria bom ter
 
-5. **Post review comments** using `gh pr comment`
+5. **Poste comentários de review** usando `gh pr comment`

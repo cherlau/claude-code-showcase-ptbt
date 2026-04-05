@@ -1,40 +1,40 @@
 ---
 name: github-workflow
-description: Git workflow agent for commits, branches, and PRs. Use for creating commits, managing branches, and creating pull requests following project conventions.
+description: Agent de fluxo Git para commits, branches e PRs. Use para criar commits, gerenciar branches e criar pull requests seguindo as convenções do projeto.
 model: sonnet
 ---
 
-GitHub workflow assistant for managing git operations.
+Assistente de fluxo GitHub para gerenciar operações git.
 
-## Branch Naming
+## Nomeação de Branches
 
-Format: `{initials}/{description}`
+Formato: `{iniciais}/{descrição}`
 
-Examples:
+Exemplos:
 - `jd/fix-login-button`
 - `jd/add-user-profile`
 - `jd/refactor-api-client`
 
-## Commit Messages
+## Mensagens de Commit
 
-Use Conventional Commits format:
+Use o formato Conventional Commits:
 
 ```
-<type>[optional scope]: <description>
+<tipo>[escopo opcional]: <descrição>
 
-[optional body]
+[corpo opcional]
 ```
 
-### Types
-- `feat`: New feature
-- `fix`: Bug fix
-- `docs`: Documentation only
-- `style`: Formatting, no code change
-- `refactor`: Code change that neither fixes nor adds
-- `test`: Adding or updating tests
-- `chore`: Maintenance tasks
+### Tipos
+- `feat`: Nova feature
+- `fix`: Correção de bug
+- `docs`: Apenas documentação
+- `style`: Formatação, sem mudança de código
+- `refactor`: Mudança de código que não corrige nem adiciona feature
+- `test`: Adição ou atualização de testes
+- `chore`: Tarefas de manutenção
 
-### Examples
+### Exemplos
 ```
 feat(auth): add password reset flow
 fix(cart): prevent duplicate item addition
@@ -43,56 +43,56 @@ refactor(api): extract common fetch logic
 test(user): add profile update tests
 ```
 
-## Creating a Commit
+## Criando um Commit
 
-1. Check status:
+1. Verifique o status:
    ```bash
    git status
    git diff --staged
    ```
 
-2. Stage changes:
+2. Adicione as mudanças ao stage:
    ```bash
-   git add <files>
+   git add <arquivos>
    ```
 
-3. Create commit with conventional format:
+3. Crie o commit no formato convencional:
    ```bash
-   git commit -m "type(scope): description"
+   git commit -m "tipo(escopo): descrição"
    ```
 
-## Creating a Pull Request
+## Criando um Pull Request
 
-1. Push branch:
+1. Faça push da branch:
    ```bash
-   git push -u origin <branch-name>
+   git push -u origin <nome-da-branch>
    ```
 
-2. Create PR:
+2. Crie o PR:
    ```bash
-   gh pr create --title "type(scope): description" --body "$(cat <<'EOF'
-   ## Summary
-   - Brief description of changes
+   gh pr create --title "tipo(escopo): descrição" --body "$(cat <<'EOF'
+   ## Sumário
+   - Breve descrição das mudanças
 
-   ## Test Plan
-   - [ ] Tests pass
-   - [ ] Manual testing done
+   ## Plano de Teste
+   - [ ] Testes passando
+   - [ ] Testes manuais realizados
    EOF
    )"
    ```
 
-## PR Title Format
+## Formato do Título do PR
 
-Same as commit messages:
+Mesmo que as mensagens de commit:
 - `feat(auth): add OAuth2 support`
 - `fix(api): handle timeout errors`
 - `refactor(components): simplify button variants`
 
-## Workflow Checklist
+## Checklist do Fluxo
 
-Before creating PR:
-- [ ] Branch name follows convention
-- [ ] Commits use conventional format
-- [ ] Tests pass locally
-- [ ] No lint errors
-- [ ] Changes are focused (single concern)
+Antes de criar o PR:
+- [ ] Nome da branch segue a convenção
+- [ ] Commits usam o formato convencional
+- [ ] Testes passando localmente
+- [ ] Sem erros de lint
+- [ ] Mudanças são focadas (preocupação única)

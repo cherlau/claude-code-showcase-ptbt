@@ -1,96 +1,96 @@
 ---
-description: Work on a JIRA/Linear ticket end-to-end
+description: Trabalhar em um ticket JIRA/Linear do início ao fim
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git:*), Bash(gh:*), Bash(npm:*), mcp__jira__*, mcp__github__*, mcp__linear__*
 ---
 
-# Ticket Workflow
+# Fluxo de Ticket
 
-Work on ticket: $ARGUMENTS
+Trabalhe no ticket: $ARGUMENTS
 
-## Instructions
+## Instruções
 
-### 1. Read the Ticket
+### 1. Leia o Ticket
 
-First, fetch and understand the ticket:
+Primeiro, busque e entenda o ticket:
 
 ```
-Use the JIRA/Linear MCP tools to:
-- Get ticket details (title, description, acceptance criteria)
-- Check linked tickets or epics
-- Review any comments or attachments
+Use as ferramentas MCP do JIRA/Linear para:
+- Obter detalhes do ticket (título, descrição, critérios de aceite)
+- Verificar tickets ou epics vinculados
+- Revisar comentários ou anexos
 ```
 
-Summarize:
-- What needs to be done
-- Acceptance criteria
-- Any blockers or dependencies
+Resuma:
+- O que precisa ser feito
+- Critérios de aceite
+- Bloqueadores ou dependências
 
-### 2. Explore the Codebase
+### 2. Explore o Codebase
 
-Before coding:
-- Search for related code
-- Understand the current implementation
-- Identify files that need changes
+Antes de codificar:
+- Busque por código relacionado
+- Entenda a implementação atual
+- Identifique os arquivos que precisam de mudanças
 
-### 3. Create a Branch
+### 3. Crie uma Branch
 
 ```bash
-git checkout -b {initials}/{ticket-id}-{brief-description}
+git checkout -b {iniciais}/{id-do-ticket}-{breve-descrição}
 ```
 
-### 4. Implement the Changes
+### 4. Implemente as Mudanças
 
-- Follow project patterns (check relevant skills)
-- Write tests first (TDD)
-- Make incremental commits
+- Siga os padrões do projeto (verifique as skills relevantes)
+- Escreva os testes primeiro (TDD)
+- Faça commits incrementais
 
-### 5. Update the Ticket
+### 5. Atualize o Ticket
 
-As you work:
-- Add comments with progress updates
-- Update status (In Progress → In Review)
-- Log any blockers or questions
+Conforme trabalha:
+- Adicione comentários com atualizações de progresso
+- Atualize o status (Em Andamento → Em Review)
+- Registre bloqueadores ou dúvidas
 
-### 6. Create PR and Link
+### 6. Crie o PR e Vincule
 
-When ready:
-- Create PR with `gh pr create`
-- Link the PR to the ticket
-- Add ticket ID to PR title: `feat(PROJ-123): description`
+Quando pronto:
+- Crie o PR com `gh pr create`
+- Vincule o PR ao ticket
+- Adicione o ID do ticket ao título do PR: `feat(PROJ-123): descrição`
 
-### 7. If You Find a Bug
+### 7. Se Encontrar um Bug
 
-If you discover an unrelated bug while working:
-1. Create a new ticket with details
-2. Link it to the current ticket if related
-3. Note it in the PR description
-4. Continue with original task
+Se descobrir um bug não relacionado durante o trabalho:
+1. Crie um novo ticket com os detalhes
+2. Vincule-o ao ticket atual se relacionado
+3. Mencione na descrição do PR
+4. Continue com a tarefa original
 
-## Example Workflow
+## Exemplo de Fluxo
 
 ```
-Me: /ticket PROJ-123
+Eu: /ticket PROJ-123
 
 Claude:
-1. Fetching PROJ-123 from JIRA...
-   Title: Add user profile avatar upload
-   Description: Users should be able to upload a profile picture...
-   Acceptance Criteria:
-   - [ ] Upload button on profile page
-   - [ ] Support JPG/PNG up to 5MB
-   - [ ] Show loading state during upload
+1. Buscando PROJ-123 no JIRA...
+   Título: Adicionar upload de avatar no perfil do usuário
+   Descrição: Usuários devem poder fazer upload de uma foto de perfil...
+   Critérios de Aceite:
+   - [ ] Botão de upload na página de perfil
+   - [ ] Suporte a JPG/PNG até 5MB
+   - [ ] Mostrar estado de loading durante o upload
 
-2. Searching codebase for profile-related code...
-   Found: src/screens/Profile/ProfileScreen.tsx
-   Found: src/components/Avatar/Avatar.tsx
+2. Buscando código relacionado a perfil no codebase...
+   Encontrado: src/screens/Profile/ProfileScreen.tsx
+   Encontrado: src/components/Avatar/Avatar.tsx
 
-3. Creating branch: cw/PROJ-123-avatar-upload
+3. Criando branch: cw/PROJ-123-avatar-upload
 
-4. [Implements feature with TDD approach]
+4. [Implementa a feature com abordagem TDD]
 
-5. Updating JIRA status to "In Review"...
-   Adding comment: "Implementation complete, PR ready for review"
+5. Atualizando status do JIRA para "Em Review"...
+   Adicionando comentário: "Implementação completa, PR pronto para review"
 
-6. Creating PR and linking to PROJ-123...
-   PR #456 created: feat(PROJ-123): add avatar upload to profile
+6. Criando PR e vinculando ao PROJ-123...
+   PR #456 criado: feat(PROJ-123): add avatar upload to profile
 ```

@@ -1,26 +1,26 @@
 ---
 name: react-ui-patterns
-description: Modern React UI patterns for loading states, error handling, and data fetching. Use when building UI components, handling async data, or managing UI states.
+description: Padrões modernos de UI React para estados de loading, tratamento de erros e busca de dados. Use ao construir componentes de UI, tratar dados assíncronos ou gerenciar estados de UI.
 ---
 
-# React UI Patterns
+# Padrões de UI React
 
-## Core Principles
+## Princípios Fundamentais
 
-1. **Never show stale UI** - Loading spinners only when actually loading
-2. **Always surface errors** - Users must know when something fails
-3. **Optimistic updates** - Make the UI feel instant
-4. **Progressive disclosure** - Show content as it becomes available
-5. **Graceful degradation** - Partial data is better than no data
+1. **Nunca mostre UI desatualizada** — Spinners de loading apenas quando realmente está carregando
+2. **Sempre exiba erros** — Os usuários precisam saber quando algo falha
+3. **Atualizações otimistas** — Faça a UI parecer instantânea
+4. **Divulgação progressiva** — Mostre o conteúdo conforme fica disponível
+5. **Degradação graciosa** — Dados parciais são melhores que nenhum dado
 
-## Loading State Patterns
+## Padrões de Estado de Loading
 
-### The Golden Rule
+### A Regra de Ouro
 
-**Show loading indicator ONLY when there's no data to display.**
+**Mostre o indicador de loading APENAS quando não há dados para exibir.**
 
 ```typescript
-// CORRECT - Only show loading when no data exists
+// CORRETO - Mostra loading apenas quando não há dados
 const { data, loading, error } = useGetItemsQuery();
 
 if (error) return <ErrorState error={error} onRetry={refetch} />;
@@ -31,72 +31,72 @@ return <ItemList items={data.items} />;
 ```
 
 ```typescript
-// WRONG - Shows spinner even when we have cached data
-if (loading) return <LoadingState />; // Flashes on refetch!
+// ERRADO - Mostra spinner mesmo quando temos dados em cache
+if (loading) return <LoadingState />; // Pisca ao refetch!
 ```
 
-### Loading State Decision Tree
+### Árvore de Decisão para Estado de Loading
 
 ```
-Is there an error?
-  → Yes: Show error state with retry option
-  → No: Continue
+Há um erro?
+  → Sim: Mostrar estado de erro com opção de retry
+  → Não: Continuar
 
-Is it loading AND we have no data?
-  → Yes: Show loading indicator (spinner/skeleton)
-  → No: Continue
+Está carregando E não temos dados?
+  → Sim: Mostrar indicador de loading (spinner/skeleton)
+  → Não: Continuar
 
-Do we have data?
-  → Yes, with items: Show the data
-  → Yes, but empty: Show empty state
-  → No: Show loading (fallback)
+Temos dados?
+  → Sim, com itens: Mostrar os dados
+  → Sim, mas vazio: Mostrar estado vazio
+  → Não: Mostrar loading (fallback)
 ```
 
 ### Skeleton vs Spinner
 
-| Use Skeleton When | Use Spinner When |
-|-------------------|------------------|
-| Known content shape | Unknown content shape |
-| List/card layouts | Modal actions |
-| Initial page load | Button submissions |
-| Content placeholders | Inline operations |
+| Use Skeleton Quando | Use Spinner Quando |
+|--------------------|--------------------|
+| Formato do conteúdo é conhecido | Formato do conteúdo é desconhecido |
+| Layouts de lista/card | Ações em modal |
+| Carregamento inicial da página | Submissões de botão |
+| Placeholders de conteúdo | Operações inline |
 
-## Error Handling Patterns
+## Padrões de Tratamento de Erros
 
-### The Error Handling Hierarchy
+### A Hierarquia de Tratamento de Erros
 
 ```
-1. Inline error (field-level) → Form validation errors
-2. Toast notification → Recoverable errors, user can retry
-3. Error banner → Page-level errors, data still partially usable
-4. Full error screen → Unrecoverable, needs user action
+1. Erro inline (nível de campo) → Erros de validação de formulário
+2. Notificação toast → Erros recuperáveis, usuário pode tentar novamente
+3. Banner de erro → Erros no nível da página, dados ainda parcialmente utilizáveis
+4. Tela de erro completa → Irrecuperável, requer ação do usuário
 ```
 
-### Always Show Errors
+### Sempre Mostre Erros
 
-**CRITICAL: Never swallow errors silently.**
+**CRÍTICO: Nunca engula erros silenciosamente.**
 
 ```typescript
-// CORRECT - Error always surfaced to user
+// CORRETO - Erro sempre exibido ao usuário
 const [createItem, { loading }] = useCreateItemMutation({
   onCompleted: () => {
-    toast.success({ title: 'Item created' });
+    toast.success({ title: 'Item criado' });
   },
   onError: (error) => {
     console.error('createItem failed:', error);
-    toast.error({ title: 'Failed to create item' });
+    toast.error({ title: 'Falha ao criar item' });
   },
 });
 
-// WRONG - Error silently caught, user has no idea
+// ERRADO - Erro capturado silenciosamente, usuário não sabe
 const [createItem] = useCreateItemMutation({
   onError: (error) => {
-    console.error(error); // User sees nothing!
+    console.error(error); // Usuário não vê nada!
   },
 });
 ```
 
-### Error State Component Pattern
+### Padrão de Componente de Estado de Erro
 
 ```typescript
 interface ErrorStateProps {
@@ -108,18 +108,18 @@ interface ErrorStateProps {
 const ErrorState = ({ error, onRetry, title }: ErrorStateProps) => (
   <div className="error-state">
     <Icon name="exclamation-circle" />
-    <h3>{title ?? 'Something went wrong'}</h3>
+    <h3>{title ?? 'Algo deu errado'}</h3>
     <p>{error.message}</p>
     {onRetry && (
-      <Button onClick={onRetry}>Try Again</Button>
+      <Button onClick={onRetry}>Tentar Novamente</Button>
     )}
   </div>
 );
 ```
 
-## Button State Patterns
+## Padrões de Estado do Botão
 
-### Button Loading State
+### Estado de Loading do Botão
 
 ```tsx
 <Button
@@ -127,41 +127,41 @@ const ErrorState = ({ error, onRetry, title }: ErrorStateProps) => (
   isLoading={isSubmitting}
   disabled={!isValid || isSubmitting}
 >
-  Submit
+  Enviar
 </Button>
 ```
 
-### Disable During Operations
+### Desabilitar Durante Operações
 
-**CRITICAL: Always disable triggers during async operations.**
+**CRÍTICO: Sempre desabilite gatilhos durante operações assíncronas.**
 
 ```tsx
-// CORRECT - Button disabled while loading
+// CORRETO - Botão desabilitado enquanto carregando
 <Button
   disabled={isSubmitting}
   isLoading={isSubmitting}
   onClick={handleSubmit}
 >
-  Submit
+  Enviar
 </Button>
 
-// WRONG - User can tap multiple times
+// ERRADO - Usuário pode tocar várias vezes
 <Button onClick={handleSubmit}>
-  {isSubmitting ? 'Submitting...' : 'Submit'}
+  {isSubmitting ? 'Enviando...' : 'Enviar'}
 </Button>
 ```
 
-## Empty States
+## Estados Vazios
 
-### Empty State Requirements
+### Requisitos de Estado Vazio
 
-Every list/collection MUST have an empty state:
+Toda lista/coleção DEVE ter um estado vazio:
 
 ```tsx
-// WRONG - No empty state
+// ERRADO - Sem estado vazio
 return <FlatList data={items} />;
 
-// CORRECT - Explicit empty state
+// CORRETO - Estado vazio explícito
 return (
   <FlatList
     data={items}
@@ -170,26 +170,26 @@ return (
 );
 ```
 
-### Contextual Empty States
+### Estados Vazios Contextuais
 
 ```tsx
-// Search with no results
+// Busca sem resultados
 <EmptyState
   icon="search"
-  title="No results found"
-  description="Try different search terms"
+  title="Nenhum resultado encontrado"
+  description="Tente termos de busca diferentes"
 />
 
-// List with no items yet
+// Lista sem itens ainda
 <EmptyState
   icon="plus-circle"
-  title="No items yet"
-  description="Create your first item"
-  action={{ label: 'Create Item', onClick: handleCreate }}
+  title="Nenhum item ainda"
+  description="Crie seu primeiro item"
+  action={{ label: 'Criar Item', onClick: handleCreate }}
 />
 ```
 
-## Form Submission Pattern
+## Padrão de Submissão de Formulário
 
 ```tsx
 const MyForm = () => {
@@ -200,7 +200,7 @@ const MyForm = () => {
 
   const handleSubmit = async () => {
     if (!isValid) {
-      toast.error({ title: 'Please fix errors' });
+      toast.error({ title: 'Por favor corrija os erros' });
       return;
     }
     await submit({ variables: { input: values } });
@@ -219,71 +219,71 @@ const MyForm = () => {
         disabled={!isValid || loading}
         isLoading={loading}
       >
-        Submit
+        Enviar
       </Button>
     </form>
   );
 };
 ```
 
-## Anti-Patterns
+## Anti-Padrões
 
-### Loading States
+### Estados de Loading
 
 ```typescript
-// WRONG - Spinner when data exists (causes flash)
+// ERRADO - Spinner quando dados existem (causa flash)
 if (loading) return <Spinner />;
 
-// CORRECT - Only show loading without data
+// CORRETO - Mostra loading apenas sem dados
 if (loading && !data) return <Spinner />;
 ```
 
-### Error Handling
+### Tratamento de Erros
 
 ```typescript
-// WRONG - Error swallowed
+// ERRADO - Erro engolido
 try {
   await mutation();
 } catch (e) {
-  console.log(e); // User has no idea!
+  console.log(e); // Usuário não sabe de nada!
 }
 
-// CORRECT - Error surfaced
+// CORRETO - Erro exibido
 onError: (error) => {
   console.error('operation failed:', error);
-  toast.error({ title: 'Operation failed' });
+  toast.error({ title: 'Operação falhou' });
 }
 ```
 
-### Button States
+### Estados do Botão
 
 ```typescript
-// WRONG - Button not disabled during submission
-<Button onClick={submit}>Submit</Button>
+// ERRADO - Botão não desabilitado durante submissão
+<Button onClick={submit}>Enviar</Button>
 
-// CORRECT - Disabled and shows loading
+// CORRETO - Desabilitado e mostra loading
 <Button onClick={submit} disabled={loading} isLoading={loading}>
-  Submit
+  Enviar
 </Button>
 ```
 
 ## Checklist
 
-Before completing any UI component:
+Antes de finalizar qualquer componente de UI:
 
-**UI States:**
-- [ ] Error state handled and shown to user
-- [ ] Loading state shown only when no data exists
-- [ ] Empty state provided for collections
-- [ ] Buttons disabled during async operations
-- [ ] Buttons show loading indicator when appropriate
+**Estados de UI:**
+- [ ] Estado de erro tratado e mostrado ao usuário
+- [ ] Estado de loading mostrado apenas quando não há dados
+- [ ] Estado vazio fornecido para coleções
+- [ ] Botões desabilitados durante operações assíncronas
+- [ ] Botões mostram indicador de loading quando apropriado
 
-**Data & Mutations:**
-- [ ] Mutations have onError handler
-- [ ] All user actions have feedback (toast/visual)
+**Dados e Mutações:**
+- [ ] Mutações têm handler onError
+- [ ] Todas as ações do usuário têm feedback (toast/visual)
 
-## Integration with Other Skills
+## Integração com Outras Skills
 
-- **graphql-schema**: Use mutation patterns with proper error handling
-- **testing-patterns**: Test all UI states (loading, error, empty, success)
-- **formik-patterns**: Apply form submission patterns
+- **graphql-schema**: Use padrões de mutation com tratamento de erro adequado
+- **testing-patterns**: Teste todos os estados de UI (loading, erro, vazio, sucesso)
+- **formik-patterns**: Aplique padrões de submissão de formulário

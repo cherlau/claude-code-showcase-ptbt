@@ -1,35 +1,35 @@
 ---
 name: testing-patterns
-description: Jest testing patterns, factory functions, mocking strategies, and TDD workflow. Use when writing unit tests, creating test factories, or following TDD red-green-refactor cycle.
+description: Padrões de teste Jest, funções factory, estratégias de mocking e fluxo TDD. Use ao escrever testes unitários, criar factories de teste ou seguir o ciclo TDD vermelho-verde-refatorar.
 ---
 
-# Testing Patterns and Utilities
+# Padrões e Utilitários de Teste
 
-## Testing Philosophy
+## Filosofia de Testes
 
-**Test-Driven Development (TDD):**
-- Write failing test FIRST
-- Implement minimal code to pass
-- Refactor after green
-- Never write production code without a failing test
+**Desenvolvimento Orientado a Testes (TDD):**
+- Escreva o teste com falha PRIMEIRO
+- Implemente o código mínimo para passar
+- Refatore após o verde
+- Nunca escreva código de produção sem um teste com falha
 
-**Behavior-Driven Testing:**
-- Test behavior, not implementation
-- Focus on public APIs and business requirements
-- Avoid testing implementation details
-- Use descriptive test names that describe behavior
+**Testes Orientados a Comportamento:**
+- Teste comportamento, não implementação
+- Foque em APIs públicas e requisitos de negócio
+- Evite testar detalhes de implementação
+- Use nomes de teste descritivos que descrevem o comportamento
 
-**Factory Pattern:**
-- Create `getMockX(overrides?: Partial<X>)` functions
-- Provide sensible defaults
-- Allow overriding specific properties
-- Keep tests DRY and maintainable
+**Padrão Factory:**
+- Crie funções `getMockX(overrides?: Partial<X>)`
+- Forneça defaults sensatos
+- Permita sobrescrever propriedades específicas
+- Mantenha os testes DRY e manuteníveis
 
-## Test Utilities
+## Utilitários de Teste
 
-### Custom Render Function
+### Função de Render Customizada
 
-Create a custom render that wraps components with required providers:
+Crie um render customizado que envolve componentes com os providers necessários:
 
 ```typescript
 // src/utils/testUtils.tsx
@@ -43,20 +43,20 @@ export const renderWithTheme = (ui: React.ReactElement) => {
 };
 ```
 
-**Usage:**
+**Uso:**
 ```typescript
 import { renderWithTheme } from 'utils/testUtils';
 import { screen } from '@testing-library/react-native';
 
-it('should render component', () => {
+it('deve renderizar o componente', () => {
   renderWithTheme(<MyComponent />);
-  expect(screen.getByText('Hello')).toBeTruthy();
+  expect(screen.getByText('Olá')).toBeTruthy();
 });
 ```
 
-## Factory Pattern
+## Padrão Factory
 
-### Component Props Factory
+### Factory de Props de Componente
 
 ```typescript
 import { ComponentProps } from 'react';
@@ -65,7 +65,7 @@ const getMockMyComponentProps = (
   overrides?: Partial<ComponentProps<typeof MyComponent>>
 ) => {
   return {
-    title: 'Default Title',
+    title: 'Título Padrão',
     count: 0,
     onPress: jest.fn(),
     isLoading: false,
@@ -73,15 +73,15 @@ const getMockMyComponentProps = (
   };
 };
 
-// Usage in tests
-it('should render with custom title', () => {
-  const props = getMockMyComponentProps({ title: 'Custom Title' });
+// Uso nos testes
+it('deve renderizar com título customizado', () => {
+  const props = getMockMyComponentProps({ title: 'Título Customizado' });
   renderWithTheme(<MyComponent {...props} />);
-  expect(screen.getByText('Custom Title')).toBeTruthy();
+  expect(screen.getByText('Título Customizado')).toBeTruthy();
 });
 ```
 
-### Data Factory
+### Factory de Dados
 
 ```typescript
 interface User {
@@ -94,41 +94,41 @@ interface User {
 const getMockUser = (overrides?: Partial<User>): User => {
   return {
     id: '123',
-    name: 'John Doe',
-    email: 'john@example.com',
+    name: 'João Silva',
+    email: 'joao@exemplo.com',
     role: 'user',
     ...overrides,
   };
 };
 
-// Usage
-it('should display admin badge for admin users', () => {
+// Uso
+it('deve exibir badge de admin para usuários admin', () => {
   const user = getMockUser({ role: 'admin' });
   renderWithTheme(<UserCard user={user} />);
   expect(screen.getByText('Admin')).toBeTruthy();
 });
 ```
 
-## Mocking Patterns
+## Padrões de Mocking
 
-### Mocking Modules
+### Fazendo Mock de Módulos
 
 ```typescript
-// Mock entire module
+// Mock de módulo completo
 jest.mock('utils/analytics');
 
-// Mock with factory function
+// Mock com função factory
 jest.mock('utils/analytics', () => ({
   Analytics: {
     logEvent: jest.fn(),
   },
 }));
 
-// Access mock in test
+// Acessa o mock no teste
 const mockLogEvent = jest.requireMock('utils/analytics').Analytics.logEvent;
 ```
 
-### Mocking GraphQL Hooks
+### Fazendo Mock de Hooks GraphQL
 
 ```typescript
 jest.mock('./GetItems.generated', () => ({
@@ -139,7 +139,7 @@ const mockUseGetItemsQuery = jest.requireMock(
   './GetItems.generated'
 ).useGetItemsQuery as jest.Mock;
 
-// In test
+// No teste
 mockUseGetItemsQuery.mockReturnValue({
   data: { items: [] },
   loading: false,
@@ -147,55 +147,55 @@ mockUseGetItemsQuery.mockReturnValue({
 });
 ```
 
-## Test Structure
+## Estrutura de Teste
 
 ```typescript
-describe('ComponentName', () => {
+describe('NomeDoComponente', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });
 
-  describe('Rendering', () => {
-    it('should render component with default props', () => {});
-    it('should render loading state when loading', () => {});
+  describe('Renderização', () => {
+    it('deve renderizar o componente com props padrão', () => {});
+    it('deve renderizar estado de loading quando carregando', () => {});
   });
 
-  describe('User interactions', () => {
-    it('should call onPress when button is clicked', async () => {});
+  describe('Interações do usuário', () => {
+    it('deve chamar onPress quando o botão for clicado', async () => {});
   });
 
-  describe('Edge cases', () => {
-    it('should handle empty data gracefully', () => {});
+  describe('Casos extremos', () => {
+    it('deve tratar dados vazios graciosamente', () => {});
   });
 });
 ```
 
-## Query Patterns
+## Padrões de Query
 
 ```typescript
-// Element must exist
-expect(screen.getByText('Hello')).toBeTruthy();
+// Elemento deve existir
+expect(screen.getByText('Olá')).toBeTruthy();
 
-// Element should not exist
-expect(screen.queryByText('Goodbye')).toBeNull();
+// Elemento não deve existir
+expect(screen.queryByText('Tchau')).toBeNull();
 
-// Element appears asynchronously
+// Elemento aparece de forma assíncrona
 await waitFor(() => {
-  expect(screen.findByText('Loaded')).toBeTruthy();
+  expect(screen.findByText('Carregado')).toBeTruthy();
 });
 ```
 
-## User Interaction Patterns
+## Padrões de Interação do Usuário
 
 ```typescript
 import { fireEvent, screen } from '@testing-library/react-native';
 
-it('should submit form on button click', async () => {
+it('deve submeter o formulário ao clicar no botão', async () => {
   const onSubmit = jest.fn();
   renderWithTheme(<LoginForm onSubmit={onSubmit} />);
 
-  fireEvent.changeText(screen.getByLabelText('Email'), 'user@example.com');
-  fireEvent.changeText(screen.getByLabelText('Password'), 'password123');
+  fireEvent.changeText(screen.getByLabelText('Email'), 'usuario@exemplo.com');
+  fireEvent.changeText(screen.getByLabelText('Senha'), 'senha123');
   fireEvent.press(screen.getByTestId('login-button'));
 
   await waitFor(() => {
@@ -204,56 +204,56 @@ it('should submit form on button click', async () => {
 });
 ```
 
-## Anti-Patterns to Avoid
+## Anti-Padrões a Evitar
 
-### Testing Mock Behavior Instead of Real Behavior
+### Testar o Comportamento do Mock em Vez do Comportamento Real
 
 ```typescript
-// Bad - testing the mock
+// Ruim - testando o mock
 expect(mockFetchData).toHaveBeenCalled();
 
-// Good - testing actual behavior
-expect(screen.getByText('John Doe')).toBeTruthy();
+// Bom - testando o comportamento real
+expect(screen.getByText('João Silva')).toBeTruthy();
 ```
 
-### Not Using Factories
+### Não Usar Factories
 
 ```typescript
-// Bad - duplicated, inconsistent test data
-it('test 1', () => {
-  const user = { id: '1', name: 'John', email: 'john@test.com', role: 'user' };
+// Ruim - dados de teste duplicados e inconsistentes
+it('teste 1', () => {
+  const user = { id: '1', name: 'João', email: 'joao@test.com', role: 'user' };
 });
-it('test 2', () => {
-  const user = { id: '2', name: 'Jane', email: 'jane@test.com' }; // Missing role!
+it('teste 2', () => {
+  const user = { id: '2', name: 'Maria', email: 'maria@test.com' }; // Falta o role!
 });
 
-// Good - reusable factory
-const user = getMockUser({ name: 'Custom Name' });
+// Bom - factory reutilizável
+const user = getMockUser({ name: 'Nome Customizado' });
 ```
 
-## Best Practices
+## Melhores Práticas
 
-1. **Always use factory functions** for props and data
-2. **Test behavior, not implementation**
-3. **Use descriptive test names**
-4. **Organize with describe blocks**
-5. **Clear mocks between tests**
-6. **Keep tests focused** - one behavior per test
+1. **Sempre use funções factory** para props e dados
+2. **Teste comportamento, não implementação**
+3. **Use nomes de teste descritivos**
+4. **Organize com blocos describe**
+5. **Limpe os mocks entre os testes**
+6. **Mantenha os testes focados** — um comportamento por teste
 
-## Running Tests
+## Executando os Testes
 
 ```bash
-# Run all tests
+# Executa todos os testes
 npm test
 
-# Run with coverage
+# Executa com cobertura
 npm run test:coverage
 
-# Run specific file
-npm test ComponentName.test.tsx
+# Executa arquivo específico
+npm test NomeDoComponente.test.tsx
 ```
 
-## Integration with Other Skills
+## Integração com Outras Skills
 
-- **react-ui-patterns**: Test all UI states (loading, error, empty, success)
-- **systematic-debugging**: Write test that reproduces bug before fixing
+- **react-ui-patterns**: Teste todos os estados de UI (loading, erro, vazio, sucesso)
+- **systematic-debugging**: Escreva o teste que reproduz o bug antes de corrigir

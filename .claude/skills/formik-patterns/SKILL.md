@@ -1,19 +1,19 @@
 ---
 name: formik-patterns
-description: Formik form handling with validation patterns. Use when building forms, implementing validation, or handling form submission.
+description: Manipulação de formulários com Formik e padrões de validação. Use ao construir formulários, implementar validação ou tratar submissão de formulários.
 ---
 
-# Formik Patterns
+# Padrões Formik
 
-## Basic Form Setup
+## Configuração Básica de Formulário
 
 ```tsx
 import { useFormik } from 'formik';
 import * as yup from 'yup';
 
 const validationSchema = yup.object({
-  email: yup.string().email('Invalid email').required('Email is required'),
-  password: yup.string().min(8, 'Min 8 characters').required('Password is required'),
+  email: yup.string().email('Email inválido').required('Email é obrigatório'),
+  password: yup.string().min(8, 'Mínimo 8 caracteres').required('Senha é obrigatória'),
 });
 
 const LoginForm = () => {
@@ -41,7 +41,7 @@ const LoginForm = () => {
       />
 
       <Input
-        label="Password"
+        label="Senha"
         value={formik.values.password}
         onChangeText={formik.handleChange('password')}
         onBlur={formik.handleBlur('password')}
@@ -54,76 +54,76 @@ const LoginForm = () => {
         isDisabled={!formik.isValid || formik.isSubmitting}
         isLoading={formik.isSubmitting}
       >
-        Login
+        Entrar
       </Button>
     </VStack>
   );
 };
 ```
 
-## Validation Schemas
+## Schemas de Validação
 
-### Common Patterns
+### Padrões Comuns
 
 ```typescript
 import * as yup from 'yup';
 
 // Email
 email: yup.string()
-  .email('Invalid email address')
-  .required('Email is required')
+  .email('Endereço de email inválido')
+  .required('Email é obrigatório')
 
-// Password with requirements
+// Senha com requisitos
 password: yup.string()
-  .min(8, 'Must be at least 8 characters')
-  .matches(/[a-z]/, 'Must contain lowercase letter')
-  .matches(/[A-Z]/, 'Must contain uppercase letter')
-  .matches(/[0-9]/, 'Must contain number')
-  .required('Password is required')
+  .min(8, 'Deve ter pelo menos 8 caracteres')
+  .matches(/[a-z]/, 'Deve conter letra minúscula')
+  .matches(/[A-Z]/, 'Deve conter letra maiúscula')
+  .matches(/[0-9]/, 'Deve conter número')
+  .required('Senha é obrigatória')
 
-// Confirm password
+// Confirmação de senha
 confirmPassword: yup.string()
-  .oneOf([yup.ref('password')], 'Passwords must match')
-  .required('Please confirm password')
+  .oneOf([yup.ref('password')], 'As senhas devem ser iguais')
+  .required('Por favor confirme a senha')
 
-// Phone number
+// Número de telefone
 phone: yup.string()
-  .matches(/^\+?[1-9]\d{1,14}$/, 'Invalid phone number')
-  .required('Phone is required')
+  .matches(/^\+?[1-9]\d{1,14}$/, 'Número de telefone inválido')
+  .required('Telefone é obrigatório')
 
-// Optional field with validation when present
+// Campo opcional com validação quando presente
 website: yup.string()
-  .url('Must be a valid URL')
+  .url('Deve ser uma URL válida')
   .nullable()
 
-// Number with range
+// Número com intervalo
 quantity: yup.number()
-  .min(1, 'Minimum 1')
-  .max(100, 'Maximum 100')
-  .required('Quantity required')
+  .min(1, 'Mínimo 1')
+  .max(100, 'Máximo 100')
+  .required('Quantidade obrigatória')
 
-// Array with minimum items
+// Array com mínimo de itens
 tags: yup.array()
   .of(yup.string())
-  .min(1, 'Select at least one tag')
+  .min(1, 'Selecione pelo menos uma tag')
 ```
 
-### Conditional Validation
+### Validação Condicional
 
 ```typescript
 const schema = yup.object({
   hasCompany: yup.boolean(),
   companyName: yup.string().when('hasCompany', {
     is: true,
-    then: (schema) => schema.required('Company name required'),
+    then: (schema) => schema.required('Nome da empresa obrigatório'),
     otherwise: (schema) => schema.nullable(),
   }),
 });
 ```
 
-## Form Field Helpers
+## Helpers de Campo de Formulário
 
-### Input Helper
+### Helper de Input
 
 ```tsx
 const getFieldProps = (name: keyof typeof formik.values) => ({
@@ -133,15 +133,15 @@ const getFieldProps = (name: keyof typeof formik.values) => ({
   error: formik.touched[name] ? formik.errors[name] : undefined,
 });
 
-// Usage
+// Uso
 <Input label="Email" {...getFieldProps('email')} />
 ```
 
-### Select/Picker Helper
+### Helper de Select/Picker
 
 ```tsx
 <Select
-  label="Country"
+  label="País"
   value={formik.values.country}
   onValueChange={(value) => formik.setFieldValue('country', value)}
   error={formik.touched.country ? formik.errors.country : undefined}
@@ -149,18 +149,18 @@ const getFieldProps = (name: keyof typeof formik.values) => ({
 />
 ```
 
-## Form Submission with GraphQL
+## Submissão de Formulário com GraphQL
 
 ```tsx
 const CreateItemForm = () => {
   const [createItem] = useCreateItemMutation({
     onCompleted: () => {
-      toast.success({ title: 'Item created' });
+      toast.success({ title: 'Item criado' });
       navigation.goBack();
     },
     onError: (error) => {
       console.error('createItem failed:', error);
-      toast.error({ title: 'Failed to create item' });
+      toast.error({ title: 'Falha ao criar item' });
     },
   });
 
@@ -178,28 +178,28 @@ const CreateItemForm = () => {
 
   return (
     <VStack gap="$4">
-      {/* Form fields */}
+      {/* Campos do formulário */}
       <Button
         onPress={formik.handleSubmit}
         isDisabled={!formik.isValid || formik.isSubmitting}
         isLoading={formik.isSubmitting}
       >
-        Create
+        Criar
       </Button>
     </VStack>
   );
 };
 ```
 
-## Edit Form with Initial Values
+## Formulário de Edição com Valores Iniciais
 
 ```tsx
 const EditItemForm = ({ item }: { item: Item }) => {
   const [updateItem] = useUpdateItemMutation({
-    onCompleted: () => toast.success({ title: 'Saved' }),
+    onCompleted: () => toast.success({ title: 'Salvo' }),
     onError: (error) => {
       console.error('updateItem failed:', error);
-      toast.error({ title: 'Save failed' });
+      toast.error({ title: 'Falha ao salvar' });
     },
   });
 
@@ -208,7 +208,7 @@ const EditItemForm = ({ item }: { item: Item }) => {
       name: item.name,
       description: item.description ?? '',
     },
-    enableReinitialize: true, // Update when item prop changes
+    enableReinitialize: true, // Atualiza quando a prop item muda
     validationSchema,
     onSubmit: async (values) => {
       await updateItem({
@@ -217,45 +217,45 @@ const EditItemForm = ({ item }: { item: Item }) => {
     },
   });
 
-  // Track if form has changes
+  // Rastreia se o formulário tem mudanças
   const hasChanges = formik.dirty;
 
   return (
     <VStack gap="$4">
-      {/* Form fields */}
+      {/* Campos do formulário */}
       <Button
         onPress={formik.handleSubmit}
         isDisabled={!hasChanges || !formik.isValid || formik.isSubmitting}
         isLoading={formik.isSubmitting}
       >
-        Save Changes
+        Salvar Alterações
       </Button>
     </VStack>
   );
 };
 ```
 
-## Form State Helpers
+## Helpers de Estado do Formulário
 
 ```tsx
 const {
-  values,          // Current form values
-  errors,          // Validation errors
-  touched,         // Fields that have been touched
-  isValid,         // Form passes validation
-  isSubmitting,    // Submit in progress
-  dirty,           // Values differ from initial
-  handleSubmit,    // Submit handler
-  handleChange,    // Change handler
-  handleBlur,      // Blur handler
-  setFieldValue,   // Set single field
-  setFieldTouched, // Mark field touched
-  resetForm,       // Reset to initial values
-  setSubmitting,   // Control submitting state
+  values,          // Valores atuais do formulário
+  errors,          // Erros de validação
+  touched,         // Campos que foram tocados
+  isValid,         // Formulário passa na validação
+  isSubmitting,    // Submissão em andamento
+  dirty,           // Valores diferem dos iniciais
+  handleSubmit,    // Handler de submissão
+  handleChange,    // Handler de mudança
+  handleBlur,      // Handler de blur
+  setFieldValue,   // Define campo individual
+  setFieldTouched, // Marca campo como tocado
+  resetForm,       // Reseta para valores iniciais
+  setSubmitting,   // Controla estado de submissão
 } = formik;
 ```
 
-## Multi-Step Forms
+## Formulários Multi-Etapas
 
 ```tsx
 const MultiStepForm = () => {
@@ -263,13 +263,13 @@ const MultiStepForm = () => {
 
   const formik = useFormik({
     initialValues: {
-      // Step 1
+      // Etapa 1
       name: '',
       email: '',
-      // Step 2
+      // Etapa 2
       address: '',
       city: '',
-      // Step 3
+      // Etapa 3
       cardNumber: '',
     },
     validationSchema: stepSchemas[step],
@@ -291,7 +291,7 @@ const MultiStepForm = () => {
       <HStack gap="$4">
         {step > 0 && (
           <Button variant="outline" onPress={() => setStep(step - 1)}>
-            Back
+            Voltar
           </Button>
         )}
         <Button
@@ -299,7 +299,7 @@ const MultiStepForm = () => {
           isDisabled={!formik.isValid}
           isLoading={formik.isSubmitting}
         >
-          {step < steps.length - 1 ? 'Next' : 'Submit'}
+          {step < steps.length - 1 ? 'Próximo' : 'Enviar'}
         </Button>
       </HStack>
     </VStack>
@@ -307,16 +307,16 @@ const MultiStepForm = () => {
 };
 ```
 
-## Anti-Patterns
+## Anti-Padrões
 
 ```tsx
-// WRONG - Not showing validation errors
+// ERRADO - Não mostrar erros de validação
 <Input
   value={formik.values.email}
   onChangeText={formik.handleChange('email')}
 />
 
-// CORRECT - Show errors when touched
+// CORRETO - Mostrar erros quando tocado
 <Input
   value={formik.values.email}
   onChangeText={formik.handleChange('email')}
@@ -325,38 +325,38 @@ const MultiStepForm = () => {
 />
 
 
-// WRONG - Submit button always enabled
-<Button onPress={formik.handleSubmit}>Submit</Button>
+// ERRADO - Botão de envio sempre habilitado
+<Button onPress={formik.handleSubmit}>Enviar</Button>
 
-// CORRECT - Disabled when invalid or submitting
+// CORRETO - Desabilitado quando inválido ou submetendo
 <Button
   onPress={formik.handleSubmit}
   isDisabled={!formik.isValid || formik.isSubmitting}
   isLoading={formik.isSubmitting}
 >
-  Submit
+  Enviar
 </Button>
 
 
-// WRONG - No error handling on mutation
+// ERRADO - Sem tratamento de erro na mutation
 onSubmit: async (values) => {
   await createItem({ variables: { input: values } });
 }
 
-// CORRECT - Handle errors
+// CORRETO - Tratar erros
 onSubmit: async (values, { setSubmitting }) => {
   try {
     await createItem({ variables: { input: values } });
   } catch (error) {
-    toast.error({ title: 'Failed to save' });
+    toast.error({ title: 'Falha ao salvar' });
   } finally {
     setSubmitting(false);
   }
 }
 ```
 
-## Integration with Other Skills
+## Integração com Outras Skills
 
-- **graphql-schema**: Mutation submission patterns
-- **react-ui-patterns**: Loading/error states
-- **testing-patterns**: Test form validation and submission
+- **graphql-schema**: Padrões de submissão via mutation
+- **react-ui-patterns**: Estados de loading/erro
+- **testing-patterns**: Testar validação e submissão de formulário
