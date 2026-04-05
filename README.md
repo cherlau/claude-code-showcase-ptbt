@@ -941,4 +941,5 @@ Faça commit de tudo, exceto:
 
 ## Licença
 
-MIT — Use isso como template para seus próprios projetos.
+Baseado em claude-code-showcase por ChrisWiles
+MIT License — https://github.com/ChrisWiles/claude-code-showcase
